@@ -1,0 +1,1799 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage[hidelinks,pdfauthor={Xulei Sun},pdftitle={Tearing (plasmoid) instability of a stagnation-point current sheet}]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\mathrm{ph}}
+\newcommand{\nv}[1]{\|#1\|_{\kappa}}
+\newcommand{\np}[1]{\|#1\|_{\ph}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\N}{\mathcal N}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Peak}{\mathcal A_S}
+\newcommand{\dd}{\,d}
+\newcommand{\intp}{\int_0^\infty}
+\newcommand{\ax}{\mathsf X}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{Tearing (plasmoid) instability of a\\ stagnation-point current sheet}
+\author{Xulei Sun\\Yale University\\\texttt{xulei.sun@yale.edu}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the largest linear amplification of the Sonnerup--Priest current
+sheet in two-dimensional incompressible resistive MHD on the plane.
+The logarithm of the gain in the $L^2$ norm of the velocity and magnetic
+perturbations is $(B_P(T)+o(1))S^{2/7}$ at fixed time $T$, for each fixed
+magnetic Prandtl number $P\ge0$. We give a variational formula for $B_P$.
+In one Alfv\'en time without viscosity the coefficient is approximately
+$0.6365$ and the optimal initial wavenumber is about $1.0713 S^{3/7}$.
+The field decays inversely with distance from the sheet. This gives an
+inverse-square tearing index. The outflow stretches each wave, so one must
+maximize the growth integrated along its trajectory. We also obtain sharp
+orders of short-time growth, bounds on threshold times and, for $P>0$,
+the leading logarithm of the nonlinear stability radius up to one Alfv\'en time.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Which wavelengths grow during an Alfv\'en time?}
+
+A Sweet--Parker sheet concentrates current in a layer of thickness
+$L S^{-1/2}$, where $L$ is the macroscopic length and $S=Lv_A/\eta_{\rm phys}$
+is the Lundquist number. Indeed, advection balances diffusion when
+$v_{\rm in}\sim\eta_{\rm phys}/a$ across a layer of width $a$, and mass
+balance gives $L v_{\rm in}\sim a v_A$. The resulting reconnection speed
+is small at large $S$. Whether such a long layer survives even one
+outflow time $L/v_A$ depends in part on the growth of tearing perturbations.
+These perturbations can produce a chain of magnetic islands, or plasmoids.
+
+Loureiro, Schekochihin and Cowley \cite{LSC} found a fastest rate of order
+$S^{1/4}$ in Alfv\'en units and a wavenumber of order $S^{3/8}/L$.
+Their magnetic field solves the stagnation-flow equation inside the
+sheet. At its extrema they join it to uniform upstream fields with constant
+inflow. This models a sheet fed by two magnetized reservoirs. Here we
+continue the plane solution of Sonnerup and Priest \cite{SP} through the
+extrema. The magnetic field piles up near the neutral line and decays
+like the reciprocal of distance on either side. This is a model of flux
+annihilation with straight background field lines. Sonnerup and Priest
+describe the flow as a local model. Its extension to infinity lets us
+pose an exact initial value problem without interfaces.
+
+The two profiles give different powers of $S$. One can see why from the
+outer tearing index $\Delta'$, the jump of the normal derivative of the
+ideal flux divided by its value at the neutral line. Measure normal distances
+in units of $a$ and write $\kappa=ka$ for the dimensionless longitudinal
+wavenumber. The constant exterior in \cite[eqs.~(12)--(15)]{LSC} gives
+$\Delta'\sim C/\kappa$. For the continued solution we prove
+$\Delta'\sim 2/(J\kappa^2)$ with $J=\pi^{3/2}/4$.
+
+The two powers follow from the same balance. Put $S_a=av_A/\eta_{\rm phys}
+=S^{1/2}$. At the transition between nearly constant flux and appreciable
+flux variation across the resistive layer, let its width be $a d$ and its
+growth rate in units $v_A/a$ be $\widehat\gamma$. Resistive diffusion
+acts at rate $S_a^{-1}d^{-2}$. The field at the layer edge is of order
+$d$ in Alfv\'en units, so the local wave frequency is of order $\kappa d$.
+Balancing the two gives $d\sim(S_a\kappa)^{-1/3}$ and
+$\widehat\gamma\sim S_a^{-1/3}\kappa^{2/3}$. The relative flux change is of
+order $\Delta'd$. Setting this to one locates the turnover between
+the large-jump and constant-flux branches of the dispersion curve
+\cite{LSC,UL,BL}. For $\Delta'\sim C\kappa^{-p}$ it gives
+\[
+ \kappa\sim S_a^{-1/(3p+1)},\qquad
+ kL\sim S^{3p/(6p+2)},\qquad \gamma L/v_A\sim S^{p/(3p+1)} .
+\]
+Thus $p=1$ gives $3/8$ and $1/4$, while $p=2$ gives $3/7$ and $2/7$.
+
+\subsection{Earlier results}
+
+These powers have precedents in tearing theory. Pucci and Velli \cite{PV}
+studied the thickness at which tearing becomes Alfv\'enic. Pucci, Velli,
+Tenerani and Del Sarto \cite[eqs.~(6)--(14)]{PVTD} treated a general
+power of $\kappa$ and a localized field proportional to
+$\tanh x\,\mathrm{sech}^2 x$. Their fastest wavenumber and rate in sheet
+units scale as $S_a^{-1/7}$ and $S_a^{-3/7}$. Boldyrev and Loureiro
+\cite[eqs.~(23), (66)--(67)]{BL} obtained the corresponding laws for a
+periodic sine field. Both give the second pair above at Sweet--Parker thickness.
+
+The geometry of the outflow matters. Phan and Sonnerup \cite[eqs.~(7)--(12)]{PS}
+studied perpendicular outflow and an error-function reversal. Hirose et
+al.\ \cite{Hirose} simulated tearing in a family of flux pile-up solutions.
+The closest comparison here is Shi, Velli and Tenerani
+\cite[eqs.~(4)--(8), (22)--(26)]{SVT}. They used the same decaying profile
+and along-sheet outflow. They integrated a computed rate along the
+stretching wave and selected the dominant wavenumber. They compared that
+prediction with open-boundary simulations at $S\le10^4$.
+For forming sheets, Uzdensky and Loureiro \cite{UL} studied competition
+between modes, Tolman, Loureiro and Uzdensky \cite[eq.~(5.12)]{TLU}
+derived an integrated growth law by multiple scales, and Huang, Comisso
+and Bhattacharjee \cite{HCB} studied the effects of outflow and seed noise
+on disruption. Even a static sheet can have large transient gains, as the
+numerical studies of MacTaggart and Stewart \cite{MS} and MacTaggart
+\cite{MT} show.
+
+On the mathematical side, Barston \cite{Bar69,Bar72} gave a stability
+criterion and a variational principle for the sheet pinch, and proved
+existence of growing modes for a frozen diffusing background. Sun and Hu
+\cite[Theorems B and C, Corollary 1.1]{SH} proved the fastest spectral
+law for a class of static reversals with nonzero limiting field and
+followed a growing mode during diffusion. The present field has zero limit,
+and a wave changes its wavenumber by an order-one factor during the time of
+interest. We are not aware of a rigorous large-$S$ asymptotic for the norm
+of the full linear evolution in this stagnation flow.
+
+\subsection{Equilibrium and growth coefficients}
+
+Use $L,v_A,L/v_A$ as units, with $v_A$ based on the peak field.
+The strain rate is one. The velocity $u$, magnetic field $B$ in velocity
+units and total pressure $\pi$ satisfy
+\begin{equation}\label{mhd}
+\begin{aligned}
+ u_t+u\cdot\nabla u&=-\nabla\pi+B\cdot\nabla B+(P/S)\Delta u,\\
+ B_t+u\cdot\nabla B&=B\cdot\nabla u+S^{-1}\Delta B,\qquad
+ \nabla\cdot u=\nabla\cdot B=0 .
+\end{aligned}
+\end{equation}
+Write $(r,y)$ for physical coordinates and $x=r/\delta$, $\delta=S^{-1/2}$.
+Set
+\begin{equation}\label{field}
+ G(x)=e^{-x^2/2}\int_0^x e^{z^2/2}\dd z,\qquad
+ \beta=(\max G)^{-1},\quad F=\beta G,\quad J=\intp G^2 .
+\end{equation}
+The exact steady solution is
+\begin{equation}\label{base}
+ u_0=(-r,y),\qquad \bar B=F(x)\ee_y,\qquad \pi_0=-(r^2+y^2)/2 .
+\end{equation}
+Indeed, inertia equals $-\nabla\pi_0$, the magnetic tension and viscous
+force vanish, and induction reduces to $F''+(xF)'=0$ by $G'+xG=1$.
+This last identity also determines the odd steady field up to a factor.
+
+For $\lambda>0$ define
+\begin{equation}\label{inner}
+\begin{split}
+ -H_P(\lambda)=\min_{\Phi,v\,:\,v(0)=0}\bigg\{
+ -2\Re\Phi(0)+\intp\big(&|\Phi'-1|^2+\lambda|\Phi-Xv|^2\\
+                       &+\lambda^2|v'|^2+P\lambda|v''|^2\big)\dd X\bigg\}.
+\end{split}
+\end{equation}
+The functions have the indicated local Sobolev derivatives up to zero and
+finite integral. Throughout, terms with factor $P$ and their regularity
+requirements are omitted when $P=0$. Let $\lambda_P(\mu)$ solve
+$H_P(\lambda)=\mu$ for $\mu\ge0$. Section~\ref{sec:inner} proves uniqueness and
+\begin{equation}\label{gamma}
+ H_0(\lambda)=\frac{4(1-\lambda^{3/2})}{\pi\lambda^{5/4}}
+ \frac{\Gamma((5+\lambda^{3/2})/4)}{\Gamma((3+\lambda^{3/2})/4)} .
+\end{equation}
+Write $K_0>0$ for the absolute initial wavenumber. The useful scales are
+\[
+ W=S^{2/7},\quad \rho=S^{-1/14},\quad K(t)=K_0e^{-t},\quad
+ \kappa(t)=\delta K(t),\quad q=\kappa(0)/\rho=K_0/S^{3/7}.
+\]
+We define the instantaneous and accumulated rates and their maxima by
+\begin{equation}\label{coeff}
+\begin{aligned}
+ f_P(q)&=(\beta q)^{2/3}\lambda_P(J\beta^{1/3}q^{7/3}),&
+ m_P&=\max_{q>0} f_P(q),\\
+ I_P(q,t)&=\int_0^t f_P(qe^{-u})\dd u,&
+ B_P(t)&=\max_{q>0} I_P(q,t).
+\end{aligned}
+\end{equation}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.89\linewidth]{growth.pdf}
+\caption{Without viscosity the wave with largest gain over one Alfv\'en
+time starts at a higher wavenumber than the one with largest initial rate.
+The points mark the maxima of the two functions in \eqref{coeff}.}
+\label{fig}
+\end{figure}
+
+\subsection{Results}
+
+Let $M_S(t)$ be the operator norm of the linearization about \eqref{base}
+on divergence-free pairs with norm
+$(\|u-u_0\|_2^2+\|B-\bar B\|_2^2)^{1/2}$. Write
+$\Peak(t)=\sup_{0\le u\le t}M_S(u)$. Fix $0\le P<\infty$.
+
+\begin{thm}[Linear growth]\label{main}
+For every fixed $T>0$,
+\begin{equation}\label{mainformula}
+ \log M_S(T)=W B_P(T)+o(W) \qquad(S\to\infty).
+\end{equation}
+On a single wave trajectory the maximum log gain is
+$W I_P(q,T)+o(W)$, uniformly for $q$ in compact subsets of $(0,\infty)$.
+For $P=0$ the maximizing $q_T$ in \eqref{coeff} is unique, and any sequence
+of trajectories optimal to within $o(W)$ has $K_0/S^{3/7}\to q_T$.
+Numerically (Figure~\ref{fig}), $q_1\simeq1.0713$ and $B_0(1)\simeq0.6365$.
+
+For $\kappa(0)=cS^{-1/8}$, with $c>0$ fixed, the maximum log gain is
+\begin{equation}\label{quarter}
+ S^{1/4}(\beta c)^{2/3}\lambda_P(0)\,\tfrac32(1-e^{-2T/3})
+    +o(S^{1/4}).
+\end{equation}
+In particular $\lambda_0(0)=1$.
+\end{thm}
+
+\begin{thm}[Peak gain]\label{peak}
+Uniformly on each fixed time interval $[0,T]$,
+\begin{equation}\label{peakformula}
+\begin{aligned}
+ \Peak(t)&\asymp(1+\sqrt S\,t)^{5/6} &&(0\le Wt\le1),\\
+ \log\Peak(t)&=\tfrac5{28}\log S+WB_P(t)+O_T(1)+o(Wt)
+                       &&(1\le Wt,\ t\le T).
+\end{aligned}
+\end{equation}
+The second error is bounded in absolute value by $C_T+e_S Wt$ for
+some $e_S\downarrow0$.
+\end{thm}
+
+Thus the linear radius guaranteeing a norm at most $D$ through time $t$
+is $D/\Peak(t)$. Section~\ref{sec:noise} gives two-sided bounds on the
+earliest threshold time. For example, for initial norm at most $DS^{-n}$
+with $n>5/28$, this time is asymptotic to
+$(n-5/28)\log S/(m_P W)$.
+
+\begin{thm}[Nonlinear escape and safety]\label{nonlin}
+Fix $P>0$ and $D>0$. For fixed $T>0$ and $0<a<B_P(T)$, all sufficiently
+large $S$ admit smooth real divergence-free perturbations of $H^2$ norm
+at most $e^{-aW}$ whose nonlinear evolution has $L^2$ norm greater than
+$D$ at $T$. For $0<T\le1$ let $R_S^{\rm nl}(T,D)$ be the supremum of
+initial $L^2$ radii for which every perturbation stays at or below $D$
+up to $T$. Then
+\begin{equation}\label{radius}
+ \lim_{S\to\infty} W^{-1}\log R_S^{\rm nl}(T,D)=-B_P(T).
+\end{equation}
+The same limit holds for an initial $H^2$ radius.
+\end{thm}
+
+The nonlinear threshold concerns total $L^2$ norm. The packets may be
+very long along the sheet. The conclusion gives no lower bound on the
+size of a local magnetic island.
+
+\clearpage
+\section{How the proof works}\label{outline}
+
+\subsection{Keep the magnetic potential energy}
+
+Stretch the longitudinal coordinate with the outflow. Each Fourier
+component then has wavenumber $K(t)$. Write $a$ for its magnetic flux
+and $g$ for its velocity potential, with phases chosen in
+Section~\ref{sec:eq}. The physical energy on one side of the sheet is
+$\nv a^2+\nv g^2$, where $\nv a^2=\intp(|a'|^2+\kappa^2|a|^2)$.
+Differentiating this expression directly leaves terms of the size of the
+current, of order $\sqrt S$. That estimate misses the growth scale.
+
+The magnetic force contains the operator
+$M=-\partial_x^2+\kappa^2+F''/F$. We retain its quadratic form
+\[
+ Q(a)=\nv a^2+\intp(F''/F)|a|^2,\qquad E=Q(a)+\nv g^2.
+\]
+The terms with a large factor $K$ cancel in $E'$. On zero-trace fluxes
+$Q$ is positive, by factoring out $G$. There can therefore be only
+one negative direction. Its origin can be read off from $Q(G,a)$.
+The function $G$ solves the zero-wavenumber outer equation and has
+$G'(0)=1$. Integration by parts couples its amplitude $A$ to the central
+flux $p=a(0)$ through $-2\Re(A\bar p)$. The cost of $AG$ is
+$J\kappa^2 |A|^2$ because $G$ is square integrable. Minimizing in $A$
+at $p=1$ already suggests the inverse-square jump. For a field tending
+to a nonzero constant the outer tail must instead be cut off over a
+distance of order $\kappa^{-1}$. Its cost is of order $\kappa$.
+
+The flux can change rapidly near zero. At growth rate $s=\lambda d^{-2}$,
+where $d=(\beta K)^{-1/3}$, introduce a displacement $z=Kg/s$.
+The frozen equations have a symmetric variational form with the penalty
+$s\|a-Fz\|^2$. Normalizing $A=1$ leaves a layer cost of order $d$.
+In $X=x/d$ the layer contributes $-d H_P(\lambda)$, including the
+central trace term. The outer contribution is $J\kappa^2$. Their sum
+vanishes at the growing eigenvalue. We prove this reduction by
+minimization. A separate estimate on the shrinking interval prevents
+derivative energy in the layer from being lost in the weak limit.
+
+\subsection{Follow one growing direction}
+
+The frozen problem used in this argument has magnetic diffusion $-M$.
+Physical diffusion is $-L$, with $L=-\partial_x^2+\kappa^2$. Moving
+the difference into a general bounded perturbation would be costly in
+a norm that resolves the almost neutral direction $G$. Instead transport
+the flux by the generator
+\[
+ x\partial_x-h,\qquad h=xG'/G .
+\]
+It fixes $G$, and $-F''/F=1+h$ leaves just $-a$ in the flux equation.
+The remaining velocity correction is bounded in kinetic energy.
+The transported quadratic forms have bounded derivatives relative to a
+norm that weights $A$ by $\sqrt d$ and $p$ by $1/\sqrt d$.
+The same transport preserves the combination $a-Fz$ up to a common
+multiplier and a change of variable. This gives control of the derivative
+of the eigenvector by differentiating the variational problem.
+
+Write $U_*=(a_*,g_*)$ for the growing vector. Its energy is negative
+of order $d$. The complementary space is the $E$-orthogonal complement
+of $(a_*,-g_*)$. The sign change makes this complement invariant under
+the frozen operator. On it, $E$ controls all the weighted variables.
+If $\alpha$ multiplies $U_*$ and $Y$ is the remainder, set $y_1=\sqrt{E(Y)/d}$.
+The estimates are
+\[
+ |\alpha'-s\alpha|\le C(|\alpha|+y_1),\qquad y_1'\le C(y_1+|\alpha|).
+\]
+Thus transport and the change of projection cost only $O_T(1)$ in
+the exponent along a growing solution. The leading rate still changes
+through $K(t)$. Converting back to the physical norm has a separate
+cost. A broad, initially flat flux has a large central value relative to
+its magnetic energy. Its projection realizes this cost, which accounts for
+the factor $S^{5/28}$ in the peak gain.
+
+\subsection{Control the other wavelengths and times}
+
+A local average of the flux approximates its trace.
+Its derivative in time can be estimated using magnetic dissipation.
+For short wavelengths adding one squared average makes the energy positive.
+Optimizing its width gives an upper rate decaying as $W q^{-6/5}$.
+Long waves require a second average, of zero mass, to measure the
+outer amplitude. Its width can be chosen for the time interval under
+study. Near zero frequency we first subtract the freely diffusing flux
+to avoid a spurious singularity in the initial norm.
+
+To see where the polynomial gain occurs, put $\tau=\sqrt S\,t$.
+For $1\ll\tau$ and $Wt\le1$, a useful dividing wavenumber in sheet
+units is $k=\tau^{-1/3}$. Above it, the first average gives a norm
+conversion factor bounded by $C k^{-5/2}$ at the dividing point.
+Below it, the two averages give a bound of order $1+\tau\sqrt k$.
+The two powers agree at the dividing point. Their common size is
+$\tau^{5/6}$, which reaches $S^{5/28}$ at $t=W^{-1}$.
+
+The first average illustrates why diffusion is useful even in an upper
+bound. Write $l$ for its width and $k$ for the initial wavenumber in
+sheet units. Near zero, $F$ vanishes linearly and the odd velocity
+potential is bounded by $\sqrt x\,\|g'\|$. The magnetic coupling in
+the time derivative of the average therefore costs $K_0 l^{3/2}$ times
+the velocity norm. The diffusive term costs $l^{-1/2}\|Ma\|$ and
+a lower order error. After normalization by $k$ and absorption of
+$\|Ma\|^2$ in the energy identity, the two contributions to the rate are
+\[
+ K_0 l^{3/2}/k \quad\hbox{and}\quad 1/(k^2 l).
+\]
+Balancing them gives the high-wavenumber estimate.
+
+At very short times the growing projection need not yet dominate.
+We test the momentum equation against an almost constant displacement
+which vanishes at the neutral line. If there were little amplification,
+the flux would remain flat near zero. The magnetic force on this
+displacement would then have a nonzero integral, while all the other
+terms would tend to zero. This gives the matching lower bound.
+
+\subsection{Nonlinear growth and the safety radius}
+
+Two different estimates handle the nonlinear problem.
+Concentrating the longitudinal Fourier support makes quadratic interactions
+small for the escaping solutions. For safety one must allow every
+frequency. A lower bound on the slope of $B_P$ lets the linear estimates
+control the quadratic integral in a time-dependent norm. For $t\le1$
+the lower slope bound is $e^{-2/3}m_P$. Twice this number exceeds the
+largest instantaneous rate. In particular, for $0\le u\le t\le1$,
+\[
+ m_P(t-u)+2B_P(u)\le 2B_P(t).
+\]
+The first term on the left bounds the exponent for propagation from
+$u$ to $t$ in units of $W$. The second bounds the exponent for the
+product of two fields at $u$. This estimate keeps the leading constant
+in the safety radius. Viscous and resistive smoothing allow the argument
+to start from energy data.
+\clearpage
+\section{Wave equations and the outer problem}\label{sec:eq}
+
+Constants $C,c>0$ may change from line to line and depend on $P$, the
+time bound $T$ and stated parameter bounds. We write $\lesssim$ for an
+inequality up to such a factor and $\asymp$ for both inequalities.
+Unmarked wave norms are in $L^2(0,\infty)$.
+
+\subsection{Reduction to a half-line}
+
+Integration by parts shows that $G(x)=\intp e^{-z^2/2}\sin(xz)\dd z$
+solves the same initial value problem as \eqref{field}. Sine Plancherel
+gives $J=(\pi/2)\intp e^{-z^2}\dd z=\pi^{3/2}/4$.
+Repeated integration by parts, also after differentiation, gives
+\[
+ G=x^{-1}+x^{-3}+3x^{-5}+O(x^{-7}),\qquad
+ V=-F''/F=1+h=-2x^{-2}+O(x^{-4})\quad(x\to+\infty).
+\]
+Both $V$ and $h$ extend smoothly through zero. Thus $V_+$ has compact
+support, $h$ is bounded and $h'=O(\langle x\rangle^{-3})$, where
+$\langle x\rangle=(1+x^2)^{1/2}$. Every positive critical point of $G$
+is a strict maximum by $G''=-G-xG'$, so the maximum is unique.
+
+Fourier transform in $Y=e^{-t}y$. At frequency $K_0>0$ write magnetic
+and velocity perturbations as $(i\kappa a,-a')$ and $(\kappa g,i g')$.
+Put $\ax=x\partial_x$, $L=-\partial_x^2+\kappa^2$, $M=L-V$. Then
+\begin{equation}\label{wave}
+ a_t=\ax a+KF g-La,\qquad (Lg)_t=\ax Lg-KFMa-P L^2g .
+\end{equation}
+Indeed the perturbed magnetic flux is $\delta a$ and the background
+flux has physical derivative $-F$. Its advection yields $KF g$.
+The vorticity, perturbed current and background current are
+$-iLg/\delta$, $La/\delta$ and $F'/\delta$. The magnetic terms in
+the vorticity equation sum to $iK(FLa+F''a)/\delta$, giving the
+second equation including the derivative of $L$.
+
+The tearing parity has even $a$ and odd $g$. The other parity has odd
+$a$ and even $g$. These are orthogonal invariant subspaces. Use two
+$H^1$ functions on $x>0$, imposing zero trace on the odd member.
+Take Dirichlet and Neumann realizations of $L$ according to parity.
+For $U=(a,g)$ set
+\begin{equation}\label{forms}
+\begin{aligned}
+ (a,b)_\kappa&=\intp(a'\bar b'+\kappa^2a\bar b),&
+ Q(a,b)&=(a,b)_\kappa-\intp V a\bar b,\\
+ E(U)&=Q(a)+\nv g^2,& \np U^2&=\nv a^2+\nv g^2.
+\end{aligned}
+\end{equation}
+Forms are linear in the first argument, with a single argument denoting
+a quadratic value. The pairing of $FMa$ with $v$ is $Q(a,Fv)$.
+By unitary Plancherel the full squared norm is the integral of $\np U^2$
+over both frequency signs, summed over parities and multiplied by
+$2\delta e^t$. For real data conjugate the physical components at negative
+frequencies. At zero frequency, a null set, normal components vanish
+by incompressibility and integrability, leaving stretching and diffusion.
+
+Define $\D U=(a_t-(\ax-h)a,g_t-\ax g)$. Since $[\ax,L]=2\partial_x^2$,
+$\dot L=-2\kappa^2$ and $h-V=-1$,
+\begin{equation}\label{split}
+\begin{aligned}
+ \D U&=\G U+\mathcal R U,\\
+ \G U&=(KF g-Ma,-K L^{-1}FMa-P Lg),\\
+ \mathcal R U&=(-a,(-2+4\kappa^2 L^{-1})g).
+\end{aligned}
+\end{equation}
+The auxiliary operator $\G$ at fixed parameters satisfies
+\begin{equation}\label{cancel}
+ \Re E(\G U,U)=-\|Ma\|^2-P\|Lg\|^2
+\end{equation}
+because the cross terms are $KQ(Fg,a)$ and $-KQ(a,Fg)$.
+
+To construct the evolution write both functions in coordinates $e^t x,t$.
+The diagonal second derivatives have coefficients $e^{2t},Pe^{2t}$.
+All remaining operators are bounded on full-line $H^j\times H^j$ for
+$j=1,3$, locally uniformly at fixed $S,K_0>0$. Indeed $FM$ maps $H^j$
+to $H^{j-2}$ and the transformed inverse has multiplier
+$(e^{2t}\xi^2+\kappa^2)^{-1}$. In the heat integral equation, with
+identity for the undiffused component if $P=0$, successive differences
+are bounded by $(Ct)^n/n!$ times the initial norm. This gives existence,
+uniqueness and continuous dependence on $K_0$ in positive compact
+intervals. Pulled back $H^3$ solutions have time derivative in $H^1$.
+At fixed parameters $\G$ likewise generates a semigroup with domain
+$H^3$ in $a$, and $H^3$ in $g$ if $P>0$, $H^1$ otherwise, with the
+indicated parities. We differentiate forms in transported coordinates
+for regular data and pass to energy estimates by density. No moment
+bound on $xu'$ is required. The uniform bounds below give the full
+evolution by direct integration and frequency truncation. By continuity,
+strict single-frequency lower bounds persist on positive measure bands
+and hence hold for real finite-energy data.
+
+\subsection{Decomposition of the flux}
+
+Fix smooth real weights $\omega\ge0$ supported in $(1,2)$ with
+$\int\omega G=1$ and $\theta=1$ near zero supported in $[0,1/2)$.
+Write
+\begin{equation}\label{dec}
+ a=p\theta+AG+\chi,\quad p=a(0),\quad A=A(a)=\intp\omega a,\qquad
+ \chi(0)=A(\chi)=0 .
+\end{equation}
+
+\begin{lemma}\label{outer}
+For $0<\kappa\le C_0$,
+\begin{equation}\label{outereq}
+\begin{aligned}
+ Q(AG+\chi)&\ge c(\kappa^2|A|^2+\nv\chi^2),\\
+ Q(G,u)&=-\bar u(0)+\kappa^2\intp G\bar u,\qquad Q(G)=J\kappa^2,\\
+ \left|\kappa^2\intp G\bar\chi\right|&\le o(\kappa)\nv\chi
+ \quad(\kappa\downarrow0).
+\end{aligned}
+\end{equation}
+The decaying outer solution $Me=0$, $e(0)=1$, has
+$\Delta'(\kappa)=2e'(0)\sim 2/(J\kappa^2)$.
+\end{lemma}
+\begin{proof}
+For zero trace and square-integrable derivative,
+\[
+ Q_0(u):=\intp(|u'|^2-V|u|^2)=\intp G^2|(u/G)'|^2 .
+\]
+First integrate for compact smooth data. Then use Hardy's inequality
+$\|u/x\|\le2\|u'\|$, $|G'/G|\le C/x$ and cutoff approximation.
+Here $u=o(\sqrt x)$ at infinity by integrating $u'$ from a large fixed
+point and then increasing that point. If $\|\chi_n'\|=1$ and
+$Q_0(\chi_n)\to0$, a locally uniform subsequential limit is a multiple
+of $G$ by the identity on interior intervals. Its mean forces it to
+vanish, contradicting $\int V_+|\chi_n|^2\ge1-o(1)$. Thus
+$Q_0(AG+\chi)=Q_0(\chi)\ge c\|\chi'\|^2$.
+Also $|A|\le C\|AG+\chi\|$ controls the mass terms. Integration by parts
+gives $Q(G,u)$. For the last bound split at $R$, use
+$|\chi(x)|\le\sqrt x\|\chi'\|$ before $R$ and
+$\kappa\|G\|_{L^2(R,\infty)}\nv\chi$ after $R$.
+
+At fixed $\kappa$ the first bound is coercive on the zero-trace space.
+Minimization at $p=1$ gives the unique $H^1$ solution $e$, with value
+$-e'(0)$. In \eqref{dec}, $Q(\theta,G)=-1+O(\kappa^2)$ and
+$|Q(\theta,\chi)|\le C\nv\chi$. Minimizing in $\chi$ can lower the
+value at $\chi=0$ by at most $C(1+o(\kappa^2)|A|^2)$.
+Completing the square in $J\kappa^2|A|^2-2(1+O(\kappa^2))\Re A+O(1)$
+gives $-(1+o(1))/(J\kappa^2)$ for the minimum.
+\end{proof}
+
+\subsection{Transport estimates}\label{sec:transport}
+
+For $0<b\le C_1$ put
+\[
+ N_b(U)^2=b|A|^2+|p|^2/b+\nv\chi^2+\nv g^2 .
+\]
+When $\kappa^2\le C b$, Lemma~\ref{outer} and Hardy's inequality give
+\begin{equation}\label{norm}
+ |E(U,Z)|\le C N_b(U)N_b(Z),\quad
+ \np U\le C b^{-1/2}N_b(U),\quad
+ N_b(U)\le C(\kappa b)^{-1/2}\np U .
+\end{equation}
+For the last inequality use
+$|p|+|A|\le C\|a\|_\infty\le C\kappa^{-1/2}\nv a$.
+For odd flux, $E\asymp N_{\kappa^2}^2$.
+
+The group with generator $(\ax-h,\ax)$ is
+\[
+ D_\sigma U(x)=(R_\sigma(x)a(e^\sigma x),g(e^\sigma x)),\qquad
+ R_\sigma(x)=G(x)/G(e^\sigma x).
+\]
+It fixes $(G,0)$. Denote by $\dot E_{\rm tr}$ the derivative at zero
+of $E_{t+\sigma}(D_\sigma U,D_\sigma Z)$ with $U,Z$ fixed.
+Then
+\begin{equation}\label{transport}
+ |\dot E_{\rm tr}(U,Z)|\le C N_b(U)N_b(Z),\qquad
+ \left|\left.\partial_\sigma A((D_\sigma U)_a)\right|_0\right|
+ \le C\nv\chi .
+\end{equation}
+The subscript $a$ selects the flux component.
+
+Indeed $\partial_\sigma\log R_\sigma=-h(e^\sigma x)$, so $R_\sigma$
+and its inverse are bounded for $|\sigma|\le1$. Its first two parameter
+derivatives are bounded, and their spatial derivatives as well as
+$\partial_x R_\sigma$ are $O(\langle x\rangle^{-3})$. Transported
+$\chi$ has derivative norm at most $C\|\chi'\|$ by Hardy. Its mean and
+the first two derivatives of that mean have the same bound after a
+change of variables. Transported $\theta$ stays away from the mean for
+small $|\sigma|$. This proves the second estimate and local equivalence
+of transported $N_b$ norms.
+In the first estimate two $G$ factors give just a derivative of
+$J\kappa^2$. With one $G$, apply \eqref{outereq} before changing
+variables. The trace term has size $O(|p|)$ on the other factor.
+The differentiated mass term costs $C(\kappa^2|p|+\kappa\nv\chi)$
+since the rescaled $G$ and its dilation derivatives are in $L^2$.
+With no $G$, change variables in the derivative and mass integrals.
+The potential and its dilation derivatives decay as $\langle x\rangle^{-2}$,
+so Hardy again suffices. The velocity terms follow by scaling alone.
+These bounds hold for second derivatives too, giving differentiability
+in form norm. Since $\kappa^2 L^{-1}$ is a contraction in $\nv{\cdot}$,
+$\mathcal R$ is uniformly bounded in $N_b$. Hence \eqref{cancel} gives
+\begin{equation}\label{energy}
+ \tfrac12\tfrac{d}{dt} E_t(U(t))
+ \le-\|Ma\|^2-P\|Lg\|^2+C N_b(U)^2 .
+\end{equation}
+\section{The resistive layer}\label{sec:inner}
+
+\begin{prop}\label{innerprop}
+The minimum in \eqref{inner} exists and is unique. The function $H_P$
+is continuous and strictly decreasing with $H_P(0+)=+\infty$,
+$H_P\le H_0$ and $H_0$ given by \eqref{gamma}. In particular
+\[
+ 0<\lambda_P(\mu)\le C(1+\mu)^{-4/5},\qquad
+ f_P(q)\le C\min(q^{2/3},q^{-6/5}).
+\]
+\end{prop}
+
+For $P=0$ this is the inner problem of Sun and Hu
+\cite[eq.~(5.1), Proposition 5.1]{SH} with slope one.
+Equation~\eqref{gamma} is \cite[eq.~(1.7)]{SH} after the Gamma recurrence.
+We give the proof including the normalization.
+
+\begin{proof}
+Write $\Phi=X+h_1$. For differences of admissible pairs the integral
+quadratic part defines a Hilbert norm. Indeed $v(0)=0$ controls $v$ on
+each compact interval by $v'$. Then $\Phi-Xv$ controls $\Phi$ locally
+in $L^2$, and the derivative controls its trace. A Cauchy sequence has
+these local Sobolev limits, which agree with all the global $L^2$
+limits in the norm. The affine space contains $h_1=0$ with a smooth
+$v$ ultimately equal to one. The trace is continuous, so completing
+the square gives a unique minimizer, real by conjugation.
+
+Smooth pairs ultimately equal to $(X,1)$ suffice for the infimum.
+Multiply $h_1,v-1$ by the same cutoff $\zeta(X/R)$, equal to one
+through $R$ and zero beyond $2R$. Since $h_1=o(\sqrt X)$ and
+$X(v-1)=h_1-(\Phi-Xv)$, the derivative errors on $[R,2R]$ tend to zero.
+At second order the extra errors are bounded by
+$C R^{-1}\|v'\|+C R^{-2}\|v-1\|_{L^2(R,2R)}$.
+Local smoothing preserving $v(0)=0$ finishes the approximation.
+
+On compact positive $\lambda$ intervals the quadratic norms are
+equivalent. Comparison with a fixed trial pair bounds the minimizers
+uniformly in the difference norm relative to that pair. Testing two
+parameters with each other's minimizers gives continuity. The minimum
+strictly increases with $\lambda$, since zero mismatch and zero $v'$
+would force $\Phi=v=0$, which has infinite cost. Take
+$h_1=N\zeta(X/N^3)$ with fixed $v$ as above. First send $\lambda$ to
+zero and then $N$ to infinity. The cost is bounded above by
+$-2N+O(N^{-1})$ in the first limit.
+
+For $P=0$ the variational equations are
+\begin{equation}\label{innerode}
+ \Phi''=\lambda(\Phi-Xv)=j,\quad \lambda^2 v''=-Xj,\quad
+ \Phi'(0)=v(0)=0 .
+\end{equation}
+We construct their finite-cost solution. Use the Fourier transform
+$\widehat j(l)=\int_{\R}e^{-ilX}j(X)\dd X$. Put
+$\alpha=(\lambda^{3/2}-1)/4$, $u=\sqrt\lambda\,l^2$, and take
+\[
+ \widehat j(l)=2e^{-u/2}\frac{U(\alpha,-1/2,u)}{U(\alpha,-1/2,0)},
+\]
+where $U$ is Tricomi's function. Kummer's equation and the connection
+formula \cite[13.2.1, 13.2.6, 13.2.42, 13.3.22]{DLMF} give
+\begin{align*}
+ \widehat j''-2\widehat j'/l&=(\lambda l^2+\lambda^2)\widehat j,\\
+ \widehat j&=2(1-\lambda^2 l^2/2+c|l|^3+O(l^4)),\qquad
+ c=\tfrac83\lambda^{3/4}\Gamma(\alpha+3/2)/\Gamma(\alpha).
+\end{align*}
+Indeed the quotient of $U$'s is the sum of
+$\!{}_1F_1(\alpha;-1/2;u)$ and
+$\frac83\frac{\Gamma(\alpha+3/2)}{\Gamma(\alpha)}u^{3/2}
+ {}_1F_1(\alpha+3/2;5/2;u)$, with the continuous value at $\alpha=0$.
+The Gaussian gives rapid decay with all derivatives at infinity.
+Integrating cosine inversion by parts six times on $l>0$ gives
+$j(X)=12c/(\pi X^4)+O(X^{-6})$ from the third derivative at
+$0+$. The differentiated expansion follows in the same way.
+
+Define $v(0)=0$, $v'(X)=\lambda^{-2}\int_X^\infty yj(y)\dd y$ on
+$X>0$ and $\Phi=j/\lambda+Xv$. Extend $v$ oddly and $\Phi$ evenly.
+Since $-\widehat j''(0)=2\lambda^2$, $v(\infty)=1$. The transform
+of $v'$ is $-\widehat j'/(\lambda^2 l)$, continuous through zero.
+Thus the transform of $\lambda^2(\Phi''-j)$ is
+$\widehat j''-2\widehat j'/l-(\lambda l^2+\lambda^2)\widehat j=0$.
+Also $v'=6c/(\pi\lambda^2 X^2)+O(X^{-4})$ and
+$\Phi'-1=O(X^{-2})$. This solution has finite cost. Compact variations
+and the density just proved identify it with the minimizer.
+On $[0,R]$, integrating \eqref{innerode} by parts reduces the cost,
+including the trace, to
+\[
+ [(\Phi-X)(\Phi'-1)+\lambda^2vv'+X\Phi'-\Phi]_{X=R}.
+\]
+It tends to $6c/(\pi\lambda^2)=-H_0(\lambda)$, giving \eqref{gamma}.
+Adding the viscous cost yields $H_P\le H_0$. Since $H_0(1)=0$ and
+$H_0(\lambda)\lesssim\lambda^{-5/4}$ on $(0,1]$, the root and bounds
+follow.
+\end{proof}
+
+All maxima in \eqref{coeff} exist for $t>0$. For $0<t\le T$
+their locations stay in a compact subset of $(0,\infty)$ by comparison
+with the minimum rate along any fixed trajectory on $[0,T]$.
+The function $B_P$ increases strictly, is Lipschitz with constant $m_P$
+and satisfies $B_P(t)/t\to m_P$ as $t\downarrow0$.
+
+For $P=0$ the maximizing points are unique. Set $y=\lambda^{3/2}$ and
+$\Psi=\Gamma'/\Gamma$. On $0<y<1$,
+\[
+ D(y)=-\lambda H_0'/H_0
+ =\tfrac54+\frac{3y}{2(1-y)}
+ -\tfrac38 y\{\Psi((5+y)/4)-\Psi((3+y)/4)\}.
+\]
+The difference in braces is positive and decreasing by
+$\Psi'(z)=\sum_{j\ge0}(z+j)^{-2}$. It is at most $4/(3+y)$ by the
+Gamma recurrence. Hence $D$ increases strictly from $5/4$ to infinity.
+The logarithmic slope of $f_0$ is $2/3-7/(3D)$, strictly decreasing in
+$q$ since $\lambda_0$ decreases. Thus $f_0$ has one maximum and
+$f_0(q)/f_0(qe^{-T})$ decreases strictly. The derivative of $I_0$
+in $\log q$ is $f_0(q)-f_0(qe^{-T})$, proving uniqueness also for $I_0$.
+
+\section{The growing solution at fixed parameters}\label{sec:frozen}
+
+In the tearing parity put
+\[
+ d=(\beta K)^{-1/3},\quad \mu=J\kappa^2/d,\quad s=\lambda d^{-2}.
+\]
+We will use $d\downarrow0$ with $0\le\mu\le C$. All errors below are
+uniform in that range.
+
+\subsection{A variational equation}
+
+For a displacement $z\in H^1_0$, also in $H^2$ when $P>0$, put
+$w=a-Fz$ and define
+\begin{equation}\label{pencil}
+ \PP_s(a,z)=Q(a)+D_s,\qquad
+ D_s=s\|w\|^2+(s/K)^2\nv z^2+PsK^{-2}\|Lz\|^2 .
+\end{equation}
+Testing a kernel element first in flux and then in displacement gives
+\[
+ Ma=-sw,\qquad (s^2 L+Ps L^2)z=-K^2 FMa .
+\]
+Thus $g=sz/K$ gives $\G(a,g)=s(a,g)$. Conversely each such eigenvector
+gives a kernel element. The weak equations on full-line even and odd
+extensions hold against arbitrary tests by parity. Elliptic regularity
+gives $a\in H^3$ from $w\in H^1$ and, for $P>0$, $z\in H^4$ from the
+second equation. In particular $a'(0)=0$ in both cases, and $(Lz)(0)=0$ for $P>0$.
+
+For $\lambda$ in a fixed positive compact interval set
+\[
+ \N^2=d|A|^2+|p|^2/d+\nv\chi^2+D_s .
+\]
+Then
+\begin{equation}\label{coerce}
+ |p|^2/d\le C(D_s+d|A|^2+\nv\chi^2),\qquad
+ c\N^2-Cd|A|^2\le\PP_s\le C\N^2 .
+\end{equation}
+Indeed, on $(0,d)$ write $p=w+Fz-AG-\chi$. The four squared integrals
+are bounded by $Cd^2D_s,Cd^4\|z'\|^2,Cd^3|A|^2,Cd^2\|\chi'\|^2$.
+Use $s/K=\beta\lambda d$ and divide by $d^2$. In $Q$ the term $|pA|$
+costs a small multiple of $|p|^2/d$ and a large multiple of $d|A|^2$.
+The remaining errors $C(|p|^2+|p|\nv\chi)$ can now be absorbed using
+the first bound and Lemma~\ref{outer}, for $d$ small. At fixed parameters
+$\N$ is equivalent to the product Sobolev norm. On $A=1$ the minimum
+exists and is unique by coercivity on $A=0$.
+
+\begin{lemma}\label{limit}
+Uniformly on the indicated parameter sets,
+\begin{equation}\label{limiteq}
+ \min_{A=1}\PP_s=d\{\mu-H_P(\lambda)+o(1)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to work along sequences with convergent $\mu,\lambda$.
+Use a smooth trial pair $\Phi=X+h_1,v$ in \eqref{inner}, equal to
+$(X,1)$ for large $X$. Choose a smooth cutoff $\zeta$ equal to one
+on $[0,1]$ and zero on $[2,\infty)$. Take
+\[
+ a=G(x)\zeta(\kappa x)+d h_1(x/d),\qquad
+ z=\beta^{-1}\zeta(\kappa x)v(x/d).
+\]
+Here $A=1$ for small $d$, the displacement is square integrable and the
+mismatch vanishes outside the inner perturbation. The factorization of
+$Q_0$ gives $Q(G\zeta)=J\kappa^2+O(\kappa^3)$ since $G=O(x^{-1})$
+at infinity. The flux cross term is $-2d\Re h_1(0)+o(d)$ by
+\eqref{outereq}. The remaining flux term is $d\int|h_1'|^2+o(d)$.
+Outside the layer the two displacement costs are $O(d^2\kappa)$ and
+$O(Pd^4\kappa^3)$. In $X=x/d$, $w/d\to\Phi-Xv$ locally, and the
+coefficients of $\int|v'|^2,\int|v''|^2$ after division by $d$ are
+$\lambda^2,P\lambda$. Indeed $PsK^{-2}=P\beta^2\lambda d^4$.
+This proves the upper bound by the approximation in Proposition~\ref{innerprop}.
+
+For the minimizers, \eqref{coerce} now gives $\N^2=O(d)$.
+The functions $\Phi_d=a(dX)/d$ and $v_d=\beta z(dX)$ are bounded in
+local $H^1$ by \eqref{dec} and $D_s$. For $P>0$, $v_d$ is bounded
+also in local $H^2$, since
+$\|Lz\|^2=\|z''\|^2+2\kappa^2\|z'\|^2+\kappa^4\|z\|^2$.
+Take local weak limits with convergent traces. The lower limit of
+$D_s/d$ dominates the last three integrals of \eqref{inner} on
+$0<X<R$ for every $R$, by weak lower semicontinuity.
+Furthermore
+\[
+ Q(a)/d=\mu-2\Re\Phi_d(0)+Q(\chi)/d+o(1)
+\]
+because the mixed mass term is $o(\kappa)O(\sqrt d)=o(d)$.
+Take a locally uniform limit $\chi_*$ of $\chi/\sqrt d$ with derivatives
+weakly convergent in $L^2$. The negative term with $V_+$ converges by
+compact support. For the derivative term retain both $(0,Rd)$ and
+$(\epsilon,\infty)$, disjoint for small $d$. On the first interval
+$\chi'(dX)=\Phi_d'-G'(dX)$. On the second use weak lower semicontinuity,
+also for the positive potential term. Sending $\epsilon$ to zero gives
+\[
+ \liminf Q(\chi)/d\ge\int_0^R|\Phi'-1|^2\dd X+Q_0(\chi_*)
+ \ge\int_0^R|\Phi'-1|^2\dd X .
+\]
+Here $\chi_*(0)=0$, so the homogeneous version of the factorization
+applies. Let $R\to\infty$ to obtain the matching lower bound.
+\end{proof}
+
+\subsection{Size and sign of the growing vector}
+
+Choose fixed positive endpoints strictly bracketing all
+$\lambda_P(\mu)$ under consideration. By \eqref{limiteq} the minimum
+has opposite signs there. It is continuous by coercivity on the
+constraint space and strictly increasing by comparison at the larger
+parameter's minimizer. At its zero the minimizer is stationary also
+in its own direction, hence against all tests. Coercivity on $A=0$
+gives a one-dimensional kernel. The positive root satisfies
+\begin{equation}\label{root}
+ s=d^{-2}(\lambda_P(\mu)+o(1)).
+\end{equation}
+Write $U_*=(a_*,g_*)$ for its vector normalized by $A_*=1$.
+Then
+\begin{equation}\label{negative}
+\begin{aligned}
+ N_d(U_*)^2&\asymp d,\quad \np{U_*}\asymp1,\quad
+ \|a_*'-G'\|\le C\sqrt d,\quad Q(\theta,a_*)=-1+O(\sqrt d),\\
+ -E(U_*)&=s\|w_*\|^2+(P/s)\|Lg_*\|^2\asymp d .
+\end{aligned}
+\end{equation}
+All but the last lower bound follow from \eqref{coerce},
+\eqref{outereq} and $\PP_s=0$. If $s\|w_*\|^2/d\to0$ on a subsequence,
+the compactness proof gives an inner minimizer satisfying $\Phi=Xv$.
+Compact flux variations force $\Phi''=0$, $\Phi'(0)=0$, contradicting
+$\Phi'-1\in L^2$. This proves the uniform negative energy bound.
+\section{Evolution of the growing direction}\label{sec:growing}
+
+All estimates in this section hold while $d$ is sufficiently small and
+$\mu$ stays bounded. In particular they hold uniformly on a bounded time
+interval if $d_0=d(0)$ is small enough and $\mu(0)$ is bounded.
+
+\subsection{The positive subspace}
+
+Put $R_*=(a_*,-g_*)$ and $\ell(U)=E(U,R_*)$. Changing the sign of
+the velocity reverses the two off-diagonal terms of $\G$. Thus for
+$\mathcal J(a,g)=(a,-g)$,
+$E(\G U,Z)=E(U,\mathcal J\G\mathcal J Z)$ on the domain, and
+\[
+ \ell(\G U)=s\ell(U),\qquad
+ \ell(U_*)=E(U_*)-2\nv{g_*}^2\le-cd .
+\]
+We claim that
+\begin{equation}\label{pos}
+ E(Y)\ge c N_d(Y)^2\qquad\text{if }\ell(Y)=0.
+\end{equation}
+Let $a_1=A(Y_a)$ and $Z=Y-a_1R_*$. Then
+$E(Y)=E(Z)-|a_1|^2 E(R_*)$ and $A(Z_a)=0$. With
+$H_Z=\nv{\chi_Z}+\nv{g_Z}$ we have
+$E(Z)\ge c H_Z^2-C|p_Z|^2$ by \eqref{outereq}.
+Moreover $\ell(Z)=-a_1 E(R_*)$. In the expansion of $\ell(Z)$,
+$Q(\theta,a_*)$ stays away from zero, while
+$|Q(\chi_Z,a_*)|\le C\sqrt d\,\nv{\chi_Z}$ by \eqref{outereq},
+$\kappa^2\lesssim d$ and \eqref{negative}. Hence
+\[
+ |p_Z|\le C(d|a_1|+\sqrt d\,H_Z).
+\]
+Substitution absorbs the negative trace error into $c(H_Z^2+d|a_1|^2)$
+for small $d$. The same trace bound controls $|p_Z|^2/d$, proving
+\eqref{pos}. Consequently
+\begin{equation}\label{proj}
+ U=\alpha U_*+Y,\qquad \alpha=\ell(U)/\ell(U_*),\qquad
+ N_d(U)\asymp\sqrt d\,|\alpha|+\sqrt{E(Y)} .
+\end{equation}
+Indeed $|\ell(U)|\le C\sqrt d\,N_d(U)$ by \eqref{norm}.
+
+\subsection{The derivative of the projection}
+
+We prove
+\begin{equation}\label{deriv}
+ |\dot s|\le Cs,\qquad N_d(\D U_*)\le C\sqrt d .
+\end{equation}
+At any base time pull \eqref{pencil} at increment $\sigma$ back by
+$D_\sigma(a,z)$, initially treating $s$ as an independent variable.
+The mismatch becomes precisely $R_\sigma w(e^\sigma x)$.
+The first two form derivatives of its squared norm are controlled by
+that norm. In the displacement terms change variables and expand
+$\|Lz\|^2$ into its three positive summands. Each coefficient has
+bounded relative derivatives. Together with \eqref{transport} this
+bounds derivatives through order two in time and $\log s$, including
+mixed derivatives, by $C\N^2$. The pulled back constraint $A_\sigma$
+has derivative bounded by $C\N$ and size at most $Cd^{-1/2}\N$.
+
+For differentiability choose a fixed pair $e$ with $A(e_a)=1$.
+Parametrize the affine constraint by
+$u+(1-A_\sigma u)e/(A_\sigma e)$ for $u\in\ker A$, writing $A$ on
+pairs for its action on flux. The linear equation for the minimizer has
+bounded invertible form operator at the base point by \eqref{coerce}.
+The inverse is differentiable in a neighborhood by its Neumann series.
+This gives a continuously differentiable pulled back minimizer and
+minimum. At the root the full first variation vanishes. Thus the time
+partial derivative of the minimum is $O(d)$ and its $\log s$ derivative is
+\[
+ s\|w_*\|^2+2\nv{g_*}^2+(P/s)\|Lg_*\|^2\ge cd .
+\]
+The implicit function theorem gives the first bound in \eqref{deriv}.
+Along the root, differentiate the pulled back kernel equation. The
+derivative $Z_1$ of the pair $(a_*,z_*)$ in these coordinates satisfies
+\[
+ |\PP_s(Z_1,B)|\le C\sqrt d\,\N(B),\qquad |A(Z_1)|\le C\sqrt d .
+\]
+Subtract $A(Z_1)(a_*,z_*)$ from $Z_1$ and test with the difference.
+Coercivity on $\ker A$ gives $\N(Z_1)\le C\sqrt d$. Since $g_*=sz_*/K$
+and $\dot K=-K$, this proves the second bound. In particular the argument
+does not require differentiability of a general energy vector under dilation.
+
+\subsection{Upper and lower bounds along a trajectory}
+
+Set $y_1=(E(Y)/d)^{1/2}$. In transported variables the derivative of
+$\ell$ acting on a fixed argument has size at most $C\sqrt d\,N_d$ by
+\eqref{transport} and \eqref{deriv}. The derivative of $\ell(U_*)$ is
+$O(d)$. Differentiating \eqref{proj} and using \eqref{split} gives
+\begin{equation}\label{ineq}
+ |\alpha'-s\alpha|\le C(|\alpha|+y_1),\qquad
+ y_1'\le C(y_1+|\alpha|).
+\end{equation}
+For the second inequality use
+\[
+ \D Y=\G Y+\mathcal R U+(s\alpha-\alpha')U_*-\alpha\D U_* .
+\]
+The terms after $\G Y$ have $N_d$ norm at most
+$C\sqrt d(|\alpha|+y_1)$. Apply \eqref{cancel}, \eqref{transport} and
+\eqref{pos} to $E(Y)$ and use $\dot d=d/3$. At zero one can regularize
+the square root by adding a positive constant under it and pass to the
+limit in the integrated inequality.
+
+By Gronwall and \eqref{norm}, writing $k=\kappa(0)$,
+\begin{equation}\label{trajectory}
+ \np{U(t)}\le \frac{C_T}{d_0\sqrt k}
+       \exp\left(\int_0^t s(u)\dd u\right)\np{U(0)} .
+\end{equation}
+Suppose $\alpha(0)\ne0$ and $z_1(0)=y_1(0)/|\alpha(0)|\le C_2$.
+While $\alpha\ne0$, the ratio satisfies
+$z_1'\le C(1+z_1)^2-s z_1$.
+Since $s_{\min}=\inf_{[0,T]}s\asymp_T d_0^{-2}$,
+$[0,C_2+1]$ is invariant for small $d_0$. The first inequality of
+\eqref{ineq} now precludes a first zero of $\alpha$. Integration gives
+\begin{equation}\label{cone}
+ z_1(t)\le z_1(0)e^{-s_{\min}t}+C/s_{\min},\qquad
+ \log|\alpha(t)/\alpha(0)|=\int_0^t s(u)\dd u+O_T(t).
+\end{equation}
+For $U(0)=U_*(0)$, $\np Y\le C y_1$ and \eqref{negative} give gain
+comparable to $\exp(\int_0^t s)$.
+
+To recover the full prefactor choose instead
+\begin{equation}\label{plateau}
+ a_0(x)=\zeta(kx),\qquad g_0=0
+\end{equation}
+with the smooth cutoff of Lemma~\ref{limit}, extended evenly.
+Then $\np{U_0}\asymp\sqrt k$, $p_0=1$, $A_0=O(1)$ and
+$\|\chi_0\|_k=O(1)$. Equations \eqref{outereq} and \eqref{negative}
+give $\ell(U_0)=-1+o(1)$, so $|\alpha(0)|\asymp d_0^{-1}$ and
+$z_1(0)\le C$ by \eqref{proj}. For $t\ge C_3d_0^2$, take $C_3$
+large enough that $C z_1(t)$ is less than half the lower bound for
+$\np{U_*}$. Thus for these data
+\begin{equation}\label{trajlower}
+ \frac{\np{U(t)}}{\np{U_0}}\ge
+ \frac{c_T}{d_0\sqrt k}\exp\left(\int_0^t s(u)\dd u\right).
+\end{equation}
+
+In particular
+\begin{equation}\label{scales}
+ \mu=J\beta^{1/3}(qe^{-t})^{7/3},\qquad
+ d^{-2}=W(\beta q e^{-t})^{2/3}.
+\end{equation}
+For $q$ in a positive compact interval,
+$\int_0^t s=W I_P(q,t)+o(Wt)$ uniformly. For $k=cS^{-1/8}$,
+$\mu\to0$ and $d^{-2}=S^{1/4}(\beta c e^{-t})^{2/3}$. This proves the
+trajectory assertions in the tearing parity. The physical layer width
+in the first range is of order $\delta S^{-1/7}$.
+
+\subsection{Comparison with a static sheet}
+
+For comparison hold the field fixed by a prescribed electromotive force,
+remove the flow and keep $K$ constant. In the tearing parity the
+constant-resistivity generator is $\G+\mathcal B$ with
+$\mathcal B U=(-Va,0)$. In the range of this section its spectral
+abscissa is $s+O(d^{-1/2})$. To see this, the trace of $Va$ is $V(0)p$,
+and its mean and derivative norm are bounded by
+$C(|A|+|p|+\nv\chi)$ by Hardy and the decay of $V,V'$. The same bound
+holds for $\kappa\|Va\|$. Thus $\mathcal B$ has norm $O(d^{-1/2})$
+in $N_d$. In the equivalent Hilbert norm squared $d|\alpha|^2+E(Y)$,
+$\G$ is the direct sum of $s$ and a contraction generator by
+\eqref{cancel} and invariance of $\ker\ell$. Its resolvent in $\Re z>0$
+away from $s$ has norm at most $\max(|z-s|^{-1},1/\Re z)$ by Laplace
+integration. This excludes spectrum to the right of $s+Cd^{-1/2}$.
+On $|z-s|=C_4d^{-1/2}$ with large $C_4$ the resolvent series converges
+along the entire perturbation $\theta_1\mathcal B$, $0\le\theta_1\le1$.
+The contour projection is norm continuous, hence its rank stays one.
+The enclosed eigenvalue is real by conjugation. Thus the leading rate
+in \eqref{scales} also describes the static comparison in this parity.
+The bounded transport error in \eqref{cone} refers to the auxiliary root
+$s$, before replacing it by its leading asymptotic.
+
+\section{Bounds uniform in wavenumber}\label{sec:all}
+
+Fix the interval $[0,t]$, $0<t\le T$, and use
+\[
+ k=\kappa(0),\qquad K_0=k\sqrt S,\qquad \tau=\sqrt S\,t,\qquad H_t=Wt .
+\]
+In this section $k$ is in sheet units. For $0\le u\le t$,
+$\kappa(u)\asymp_T k$ and $K(u)\le K_0$. All auxiliary averaging lengths
+will be fixed throughout this interval.
+
+If $k$ is so large that $\kappa^2\ge2\|V\|_\infty+1$ throughout, then
+$E\asymp\np U^2$. Changing variables in the transported form bounds its
+derivative by $C\np U^2$ since all coefficient derivatives are bounded
+and $\kappa\ge1$. The same holds for the $\mathcal R$ contribution.
+Thus \eqref{cancel} bounds the gain by $C_T$ for both parities.
+We can now assume $k\le C_0(T)$.
+
+\subsection{Odd flux}
+
+With $p=0$, \eqref{energy} at $b=\kappa^2$ yields
+\[
+ E(u)+\int_0^u\|Ma\|^2\dd v\le C_T E(0)\le C_T\np{U_0}^2 .
+\]
+At time zero $|A|\le C\|a_0'\|$. At later times \eqref{split},
+\eqref{transport} and the trace inequality for $g$ give
+\[
+ |\dot A+A|\le C(\nv\chi+\|Ma\|+K\kappa^{-1/2}\nv g).
+\]
+Integrate and use Cauchy--Schwarz in time for $\|Ma\|$. Together with
+the direct energy bound on $\kappa A$, this gives
+\[
+ |A(u)|\le C_T\min(1+\tau\sqrt k,k^{-1})\np{U_0}.
+\]
+All other terms in the physical norm are controlled by $E^{1/2}$.
+Splitting at $k=\tau^{-2/3}$ bounds the gain by $C_T(1+\tau^{2/3})$.
+This completes the single-trajectory conclusions of Theorem~\ref{main}.
+
+\subsection{Averages near the neutral line}
+
+For the rest of the section the flux is even. Given a smooth weight
+$\varphi$ supported in $(0,c_0)$ put $P_l a=\int\varphi(z)a(lz)\dd z$.
+Choose supports close enough to zero that $\theta=1$ on all averaging
+intervals. For $l\le C b$ and $\kappa^2\le C b$ we have
+\begin{equation}\label{avg}
+ |\partial_u P_l a|\le C\left(\sqrt b\,N_b+K l^{3/2}\nv g+
+                                  l^{-1/2}\|Ma\|\right).
+\end{equation}
+Indeed $|a|\le |p|+Cl|A|+C\sqrt l\|\chi'\|\le C\sqrt b\,N_b$ there.
+Integrate $\ax a$ against the weight by parts, use
+$|Fg|\le C x^{3/2}\|g'\|$ since $g(0)=0$, and write $-La=-Ma-Va$.
+The rescaled weight has $L^2$ norm $O(l^{-1/2})$.
+These estimates also follow by differentiating transported smooth tests
+for energy solutions.
+
+First take $b=k^2$. By Lemma~\ref{outer} and Young's inequality,
+$E\ge cN_b^2-C|p|^2/b$. For a nonnegative unit-mass weight,
+\[
+ |P_l a-p|/\sqrt b\le C(l/b+\sqrt{l/b})N_b .
+\]
+Thus for large fixed $C_5$ and then small $c_5>0$,
+$E+C_5|P_l a|^2/b\asymp N_b^2$ if $l\le c_5 b$.
+In its derivative the last term in \eqref{avg} costs at most
+$\|Ma\|^2+C N_b^2/(bl)$, absorbed in part by \eqref{energy}.
+The resulting relative growth rate is bounded by
+\[
+ C(1+K_0 l^{3/2}/k+1/(k^2 l)).
+\]
+If $k\ge c_6\rho$ take $l=c_7(k K_0)^{-2/5}$. Since
+$\rho^7\sqrt S=1$, $l/k^2=c_7(k/\rho)^{-14/5}$, so $c_7$ can be
+chosen for each fixed $c_6>0$. Both variable terms are then of order
+$W(k/\rho)^{-6/5}$. Applying \eqref{norm} gives
+\begin{equation}\label{high}
+ \sup_{u\le t}\frac{\np{U(u)}}{\np{U_0}}
+ \le C_T k^{-5/2}\exp\{C_T H_t(k/\rho)^{-6/5}\}.
+\end{equation}
+
+A second estimate allows any $0<b\le1$, $k^2\le C b$. We claim
+\begin{equation}\label{two}
+ \sup_{u\le t}N_b(U(u))\le C_T\exp\{C_T t(K_0 b+b^{-2})\}N_b(U_0).
+\end{equation}
+Take the difference of two unit weights supported in separated, ordered
+subintervals near zero. Denote this signed average at scale $b$ by $Z_b$.
+As $G'\ge1/2$ there, $|Z_bG|\ge cb$, while $Z_b\theta=0$ and
+$|Z_b\chi|\le C\sqrt b\|\chi'\|$. Hence
+\[
+ |Z_b a|^2/b\ge cb|A|^2-C\nv\chi^2 .
+\]
+Add a small positive multiple of this term to $E$. The negative
+$\chi$ error is absorbed by \eqref{outereq}. Bound $|pA|$ and
+$|p|\nv\chi$ by small multiples of $b|A|^2+\nv\chi^2$ and a large
+multiple of $|p|^2/b$. The sum is now at least $cN_b^2-C|p|^2/b$.
+As before, adding a large multiple of $|P_{\epsilon b}a|^2/b$ with
+fixed small $\epsilon$ gives an equivalent squared norm.
+Both averages are $O(\sqrt b N_b)$. Applying \eqref{avg} to each and
+absorbing part of the dissipation proves \eqref{two}.
+
+\subsection{Removing a singularity at zero frequency}
+
+When $k\tau\le1$ using \eqref{norm} directly loses $k^{-1/2}$.
+Let $a_f$ solve $\partial_u a_f=\ax a_f-La_f$ with initial value $a_0$.
+The dilation and heat operators give
+$\nv{a_f(u)}\le C_T\|a_0\|_k$. Subtract $(a_f,0)$. The remainder
+starts at $(0,g_0)$ with source only in the velocity equation,
+$j=-K L^{-1}FMa_f$. In distributions,
+\[
+ FMa_f=(F'a_f-Fa_f')'+\kappa^2 F a_f .
+\]
+Test against $v$ with zero trace and $\nv v=1$. The divergence term
+costs at most $\|F'\|\|a_f\|_\infty+\|F\|_\infty\|a_f'\|$ and the
+mass term at most $\kappa\|F\|_\infty\|a_f\|$. Thus
+$\nv j\le C_T K_0 k^{-1/2}\|a_0\|_k$. In the square-root energy
+inequality proving \eqref{two} with $b=1$ this adds at most $C\nv j$,
+since the averages involve only flux. As $K_0t=k\tau$, we obtain
+\begin{equation}\label{small}
+ \sup_{u\le t}\np{U(u)}/\np{U_0}\le C_T(1+\tau\sqrt k)
+                  \qquad(k\tau\le1).
+\end{equation}
+The same proof works for any fixed upper bound on $k\tau$ with changed
+constants.
+\subsection{Combining the bounds}\label{sec:combine}
+
+For $H_t\le1$, set $k_b=(1+\tau)^{-1/3}\gtrsim\rho$.
+For $k\ge k_b$ in the remaining range, \eqref{high} gives
+$C_T(1+\tau)^{5/6}$. For $k<k_b$ and $k\tau>1$ choose
+$b=(1+k\tau)^{-1}$. Then
+\[
+ k^2\lesssim b,\quad t K_0 b\le1,\quad
+ t/b^2\lesssim t(1+\tau)^{4/3}\lesssim1,
+ \qquad t\tau^{4/3}=H_t^{7/3}.
+\]
+Equations \eqref{two} and \eqref{norm} bound the gain by
+$C_T/(b\sqrt k)\le C_T\tau\sqrt k\le C_T(1+\tau)^{5/6}$.
+For $k\tau\le1$ use \eqref{small}, since $\tau\sqrt k\le\sqrt\tau$.
+This proves the short-time upper estimate.
+
+Now take $H_t\ge1$. We have $\rho^{-5/2}=S^{5/28}$ and
+$\tau=H_t S^{3/14}$. The odd-flux estimate and \eqref{small} contribute
+at most $C_T S^{5/28}(1+H_t)$. Write
+$c_T'=\inf_{0<t\le T} B_P(t)/t>0$. In \eqref{high} fix $c_6=1$,
+then choose $Q_1$ large so that $C_T Q_1^{-6/5}<c_T'/2$ and all
+maximizing initial $q$ lie below $Q_1$. This handles $q=k/\rho\ge Q_1$.
+
+For $q\le Q_1$, $\mu$ is uniformly bounded by \eqref{scales}.
+If $d_0$ exceeds the smallness threshold of Section~\ref{sec:growing},
+then $K_0$ is bounded and the extension of \eqref{small} applies.
+Otherwise we distinguish two time ranges.
+\begin{itemize}
+\item If $t<d_0^2$ and $k\tau>1$, take $b=(1+k\tau)^{-1}$.
+Since $k^2\lesssim d_0$ and $K_0d_0^3=1/\beta$, we have
+$b\gtrsim d_0$ and $t/b^2\lesssim1$. Equations \eqref{two} and
+\eqref{norm} again give $C_T\tau\sqrt k\le C_T S^{5/28}H_t$.
+\item If $t\ge d_0^2$, the prefactor in \eqref{trajectory} is
+$C_T S^{5/28}q^{-1/6}$ and $q^{-1/6}\le C H_t^{1/4}$.
+For $q<q_-$ use $s\le C W q^{2/3}$ and fix $q_->0$ small enough that
+$\int_0^t s\le W B_P(t)/2$. On $[q_-,Q_1]$ the extra factor $q^{-1/6}$
+is bounded, and $\int_0^t s=W I_P(q,t)+o(H_t)$ uniformly.
+\end{itemize}
+All polynomial factors in $H_t$ outside the compact range are absorbed by
+the strict exponential margin since $WB_P(t)\ge c_T'H_t$. As $s>0$,
+the estimate with the integral up to $t$ applies to every earlier time.
+Including the bounded Plancherel factor proves the second upper bound
+of \eqref{peakformula}.
+
+On a maximizing trajectory $d_0^2\asymp_T W^{-1}$.
+By \eqref{trajlower} and frequency continuity,
+\begin{equation}\label{terminal}
+ M_S(t)\ge c_T S^{5/28}\exp\{WB_P(t)-e_S Wt\}
+                 \qquad(C_T'\le Wt,\ t\le T)
+\end{equation}
+for a sufficiently large fixed $C_T'$ and $e_S\to0$. This proves
+\eqref{mainformula}. For fixed $T$, trajectories optimal to within
+$o(W)$ must lie in the compact range by the strict margins. Uniform
+convergence there and the uniqueness proved in Section~\ref{sec:inner}
+give the assertion about $q_T$ and finish Theorem~\ref{main}.
+
+\section{The short-time lower bound}\label{sec:short}
+
+It remains to show that the polynomial gain in Theorem~\ref{peak}
+can develop even before \eqref{trajlower} is available. For $H_t\le1$
+and bounded $\tau$ use time zero. Along any sequence $\tau\to\infty$
+in this range choose
+\begin{equation}\label{shortscale}
+ k=\tau^{-1/3},\qquad b=k^2,\qquad t K_0 b=1,\qquad
+ t/b^2=H_t^{7/3}\le1 .
+\end{equation}
+Use \eqref{plateau}. Then $\np{U_0}\asymp\sqrt k$, and \eqref{two}
+gives $\sup_{u\le t}N_b^2\le C/b$. Also \eqref{energy} implies
+\[
+ \sup_{u\le t} b E(U(u))\le b E(U_0)+Ct=o(1),
+\]
+since $V$ is integrable and $a_0$ uniformly bounded.
+
+We claim $\sup_{u\le t}\np{U(u)}\ge c/b$. Otherwise pass to a sequence
+on which $b$ times this supremum tends to zero. In what follows errors
+are uniform for $0\le u\le t$. The $N_b$ estimate gives $|p|\le C$.
+Thus $b|A|=o(1)$ by $|A|\le C(|p|+\|a'\|)$.
+Using \eqref{outereq} and absorbing the $|p|\nv\chi$ term, we find
+\[
+ c b(\nv\chi^2+\nv g^2)\le bE+C b(|p|^2+|p A|)=o(1).
+\]
+Consequently for every fixed $R$,
+\begin{equation}\label{flat}
+ a(u,bX)=p(u)+o(1),\qquad g(u,bX)=o(1)\qquad(0\le X\le R).
+\end{equation}
+Indeed $G(bX)=O_R(b)$ and the two zero-trace remainders are bounded
+pointwise by $\sqrt{bR}$ times their derivative norms.
+
+In fact $p(u)=1+o(1)$. Average the first equation of \eqref{wave} at
+scale $b$ against a smooth unit weight supported in $(0,1)$.
+The transport term is bounded by integration by parts.
+By \eqref{flat}, $P_b(Fg)=o(b)$ and
+\[
+ P_b a''=b^{-2}\int\varphi''(X)(a(u,bX)-p(u))\dd X=o(b^{-2}).
+\]
+The mass term is $O(k^2)$. Integrate in time and apply \eqref{shortscale}.
+The average stays within $o(1)$ of one. Equation~\eqref{flat} gives the
+claim for $p$.
+
+Choose a smooth $v_0$ zero near zero and one for $X\ge1$, and put
+$v_b(x)=v_0(x/b)\zeta(kx)$. We next show that
+\begin{equation}\label{force}
+ Q(a,Fv_b)=-\beta+o(1).
+\end{equation}
+For $v_b$ replaced by one, $Q(a,F)=-\beta p+\kappa^2\int a F$.
+The $AG$ mass term is $O(k^2|A|)=o(1)$, the $\chi$ term is bounded
+by $C k\nv\chi=o(1)$, and $p\theta$ contributes $O(k^2)$.
+The correction $F(v_b-1)$ has two parts.
+In $(0,b)$ its derivative norm is $O(\sqrt b)$ and
+$\|a'\|_{L^2(0,b)}\le C\sqrt b|A|+\|\chi'\|=o(b^{-1/2})$.
+The lower order terms tend to zero by \eqref{flat}.
+On $x\ge1/k$ the correction has $\kappa$-norm $O(k^{3/2})$ from
+$F=O(x^{-1})$, $F'=O(x^{-2})$. Since $|V|\le Ck^2$ there, its pairing
+with $\chi$ is $O(k^{3/2}\nv\chi)=o(1)$. The $p\theta$ term is disjoint.
+For $AG$ use the exact identity in \eqref{outereq} on this tail
+correction to get $O(k^3|A|)=o(1)$. This proves \eqref{force}.
+
+Test the second equation of \eqref{wave} against the time-independent
+$v_b$, integrate to $t$, and multiply by $b$. The left side is
+$b(g(t),v_b)_{\kappa(t)}=o(1)$. Indeed
+\[
+ \nv{v_b}+\nv{(1+\ax)v_b}\le C b^{-1/2},\qquad
+ \nv{L v_b}\le C b^{-5/2}.
+\]
+For these bounds a derivative of order $j\ge1$ costs
+$O(b^{1/2-j}+k^{j-1/2})$ in $L^2$ on the two transition intervals,
+and $\|v_b\|=O(k^{-1/2})$. The transport term tests $Lg$ against
+$-(1+\ax)v_b$ and so contributes $o(1)t$. The viscous term tests
+$Lg$ against $Lv_b$, costing $o(1)t/b^2=o(1)$. But the remaining term
+is $-b\int_0^t K Q(a,Fv_b)\dd u\to\beta$ by \eqref{force} and
+$bK_0t=1$. This contradiction proves the claim.
+
+Dividing by $\np{U_0}$ gives a peak gain at least $ck^{-5/2}
+=c\tau^{5/6}$. Use continuity at a time realizing this lower bound
+up to a fixed factor to pass to a frequency band. At $Wt=1$ this gives
+$cS^{5/28}$. Monotonicity of $\Peak$ now covers the bounded gap
+$1\le Wt\le C_T'$ before \eqref{terminal}, since $WB_P(t)\le m_P C_T'$
+there. Theorem~\ref{peak} follows.
+
+\section{Time to a prescribed threshold}\label{sec:noise}
+
+Let $0<\eps<D$, $R=D/\eps$ and let $\TT$ be the infimum of first times
+at which data of norm at most $\eps$ reach $D$ under linear evolution.
+An empty set gives infinity. If $\Peak(t)<R$ all such data stay below
+$D$ through $t$. If $\Peak(t)>R$ some data cross by $t$. These strict
+tests do not require norm attainment. They also prove the closed-ball
+safety formula following Theorem~\ref{peak}.
+
+\begin{prop}\label{times}
+For $R\to\infty$ the following bounds hold.
+\begin{align*}
+ R=o(S^{5/28})\quad &\Longrightarrow\quad
+ \TT\asymp S^{-1/2}R^{6/5},\\
+ R\asymp S^{5/28}\quad &\Longrightarrow\quad \TT\asymp W^{-1},\\
+ L_S=\log(R/S^{5/28})\to\infty,\quad L_S=o(W)
+ &\Longrightarrow\quad \TT\sim L_S/(m_P W).
+\end{align*}
+If $\log R/W\to a>0$ and $B_P(t_a)=a$ has a finite solution, then
+$\TT\to t_a$. For any fixed $T$, a lower limit of $\log R/W$ strictly
+above $B_P(T)$ gives safety through $T$. An upper limit strictly below
+$B_P(T)$ gives crossing before $T$ for some data.
+\end{prop}
+\begin{proof}
+In the first range use small and large fixed multiples of
+$S^{-1/2}R^{6/5}$ in the first line of \eqref{peakformula}. In the
+second, use a small multiple of $W^{-1}$ there and a large multiple in
+\eqref{terminal}. In the third, use $(1\pm\epsilon_0)L_S/(m_P W)$
+for arbitrary small fixed $\epsilon_0>0$. Since $B_P(t)/t\to m_P$,
+the logarithmic errors are $o(L_S)$ and the two strict tests apply.
+Finally compare $t_a\pm\epsilon_0$ by strict increase and continuity.
+The same argument at fixed time gives the last two assertions.
+\end{proof}
+
+For example $R=\exp(aS^{1/4})$ gives $\TT\sim(a/m_P)S^{-1/28}$.
+These are worst-case times. One can place the entire initial spectrum
+at very high frequencies to keep the gain bounded on any given finite
+interval. Also $B_P(t)\le\intp f_P(q)\dd q/q<\infty$, so the fixed-time
+law alone gives no arbitrary-time inversion.
+\section{Nonlinear evolution with viscosity}\label{sec:nl}
+
+Fix $P>0$. The linear argument retained both inertia and viscous
+dissipation at layer scale. We now use diffusion of both fields to
+control the nonlinear terms. Constants in this section may depend on
+$P,T,D$. A bound $CS^C$ always denotes a fixed polynomial bound with
+exponents independent of the frequency and the data.
+
+\subsection{Equations in coordinates moving with the strain}
+
+Use physical field components and area-preserving coordinates
+$(X,Y)=(e^t r,e^{-t}y)$. In this section $U=(v,b)$ denotes the velocity
+and magnetic perturbations themselves. Set
+\[
+ A_0=\mathrm{diag}(-1,1),\quad \nabla_t=(e^t\partial_X,e^{-t}\partial_Y),
+ \quad \Delta_t=\nabla_t\cdot\nabla_t,\quad
+ \bar B=F(e^{-t}X/\delta)\ee_y .
+\]
+Let $\Pi_t$ have Fourier symbol $I-n n^\top/|n|^2$,
+$n=(e^t\xi,e^{-t}l)$, acting on each field. Write $D_t(w)=w\cdot\nabla_t$
+in this section. With $\nu=P/S$ and $\eta=1/S$, \eqref{mhd} becomes
+\begin{equation}\label{nl}
+\begin{aligned}
+ U_t&=(\nu\Delta_t v,\eta\Delta_t b)+\LL_t U+\C_t(U,U),\\
+ (\LL_t U)_v&=\Pi_t(-A_0v+D_t(\bar B)b+D_t(b)\bar B)+(I-\Pi_t)A_0v,\\
+ (\LL_t U)_b&=\Pi_t(A_0 b+D_t(\bar B)v-D_t(v)\bar B)+(I-\Pi_t)A_0 b,\\
+ \C_t(U,Z)&=\Pi_t\big(D_t(b)Z_b-D_t(v)Z_v,\,
+                         D_t(b)Z_v-D_t(v)Z_b\big).
+\end{aligned}
+\end{equation}
+The derivative falls on the second argument of $\C_t$.
+Since $\partial_t\nabla_t=-A_0\nabla_t$, a divergence-free component
+$w$ must satisfy $(I-\Pi_t)w_t=(I-\Pi_t)A_0w$. Conversely the
+divergence defect in \eqref{nl} solves the corresponding heat equation.
+The magnetic brackets of divergence-free fields are divergence free.
+Thus the magnetic equation is unchanged, and the missing gradient in the
+velocity equation is the pressure.
+
+\subsection{Linear smoothing and a product estimate}
+
+For $p=1,2$ use the norms
+\[
+ \|U\|_{j,p}=
+ \left\|\ \|\langle\xi,l\rangle^j\widehat U(\xi,l)\|_{L^2_\xi}
+                                                   \right\|_{L^p_l},
+ \qquad \langle\xi,l\rangle=(1+\xi^2+l^2)^{1/2}.
+\]
+The norm for $p=2$ is $H^j$ and is equivalent on bounded time intervals
+to the physical $H^j$ norm, with equality at order zero. We have
+\begin{equation}\label{product}
+ \|\C_t(U,Z)\|_{1,p}\le C_T
+ (\|U\|_{2,1}\|Z\|_{2,p}+\|Z\|_{2,1}\|U\|_{2,p}).
+\end{equation}
+Indeed for $\zeta=(\xi,l)$,
+$\langle\zeta\rangle\langle\zeta'\rangle
+\le C(\langle\zeta-\zeta'\rangle^2+\langle\zeta'\rangle^2)$.
+At each pair of longitudinal frequencies use convolution in $\xi$,
+keeping the weighted factor in $L^2_\xi$ and bounding the unweighted
+$L^1_\xi$ norm by its order-two $L^2_\xi$ norm by Cauchy--Schwarz.
+Then convolve in $l$ with one factor in $L^1_l$. The projections have
+norm at most one. The same argument with weights $j-1,1$ gives
+an order $j-1,2$ bound for $j\ge2$ by the sum of products with one
+factor in $j,2$ and the other in $2,1$.
+
+Write $\mathcal U(t,u)$ for the linear evolution in these coordinates
+on data divergence free at $u$. For $0\le u<t\le T$, $r_1=t-u$,
+and some $e_S\to0$ independent of $u,t$, we claim
+\begin{equation}\label{smoothing}
+\begin{aligned}
+ \|\mathcal U(t,u)f\|_{2,p}
+ &\le CS^C \exp\{W[B_P(r_1)+e_S r_1]\}\|f\|_{2,p},\\
+ \|\mathcal U(t,u)f\|_{2,p}
+ &\le CS^C(1+r_1^{-1/2})e^{W(m_P+e_S)r_1}\|f\|_{1,p}.
+\end{aligned}
+\end{equation}
+
+Here are details of the uniformity. Denote the inner weighted
+$L^2_\xi$ norm at one $l$ by $\|\cdot\|_j$. For $j=0,1$ the linear
+lower order term maps order $j+1$ to $j$ with norm $\le CS^C$,
+by differentiation of $\bar B$ and boundedness of the multipliers.
+The diagonal heat evolution has symbols
+$\exp(-\nu_i\int_u^t |n(s)|^2\dd s)$ for $\nu_i=\nu,\eta$.
+It is bounded at equal order and gains one order at cost
+$C_T\sqrt{S/r_1}$ for $r_1\le1$. For $h=S^{-N_0}$ consider its
+integral equation on a segment of length $h$ with norm
+\[
+ \sup_{0<r_1\le h}
+ \big(\|U(u+r_1)\|_j+\sqrt{r_1}\|U(u+r_1)\|_{j+1}\big).
+\]
+The integral part has norm $CS^C\sqrt h$ by
+$\int_0^{r_1}(r_1-v)^{-1/2}v^{-1/2}\dd v=\pi$. The same small factor
+holds in the continuous order-two norm alone by the one-derivative
+estimate. Choose $N_0$ large so both factors are below $1/2$.
+The local solution thus has at most polynomial loss, and on a segment
+of length $h$ two successive gains on halves give an order-zero to
+order-two estimate of size $CS^C$.
+
+For longer intervals apply this smoothing only on the final segment
+of length $h$. Before it use the single-frequency upper bounds in
+Section~\ref{sec:all}. One may restart at any $u$ since the physical
+background is steady. This changes the frequency label by a dilation
+and the transverse $L^2$ normalization by bounded time factors.
+The short-time bound is polynomial in $S$. For longer times use
+monotonicity of $B_P$, and $B_P(r_1)\le m_P r_1$ for the second line.
+This proves \eqref{smoothing} first per frequency and then in $L^p_l$.
+The integral construction and truncation in frequency give strong
+continuity at equal order.
+
+\subsection{Control of a narrow packet}\label{sec:packet}
+
+Set $V_1(t)=\mathcal U(t,0)U_0$ and
+\[
+ \mathcal K(U,Z)(t)=\int_0^t\mathcal U(t,u)\C_u(U(u),Z(u))\dd u .
+\]
+The source is divergence free at $u$. Equations \eqref{product} and
+\eqref{smoothing} give the same product bound as \eqref{product}
+for $\mathcal K$ with left order two and suprema in time, at cost
+$C_{S,T}<\infty$. Let $a_p=\sup_{t\le T}\|V_1(t)\|_{2,p}$.
+In the norm $\max_{p=1,2}\sup_t\|U(t)\|_{2,p}/a_p$ the bilinear norm
+is at most $C_{S,T}a_1$ for nonzero data. When this is sufficiently
+small, $U=V_1+\mathcal K(U,U)$ is a contraction on the closed ball
+of radius two in continuous functions. In particular
+\begin{equation}\label{packeterr}
+ \sup_t\|U(t)-V_1(t)\|_{2,2}\le C_{S,T}a_1a_2 .
+\end{equation}
+Uniqueness also holds locally in $H^2$ since
+$H^2\cdot\nabla H^2\subset H^1$ by $H^2\subset L^\infty$ and
+$H^1\subset L^4$ in dimension two. The same heat estimate at higher
+orders and the order $j-1$ version of \eqref{product} propagate smooth
+data. On short subintervals absorb the higher norm times the bounded
+$\|U\|_{2,1}$ and the square root of the interval length, first in
+successive approximations and then by weak lower semicontinuity.
+
+Choose a maximizer $q_*$ of $I_P(q,T)$ and initial data \eqref{plateau}
+at each $l$ near $l_*=S^{3/7}q_*$, with $k=\delta l$.
+Multiply by a smooth frequency window and add the conjugate physical
+components on the reflected band. The data are real and divergence free.
+The transverse scale $\delta/k=1/l$ gives an initial $H^2/L^2$ ratio at
+most $C S^{6/7}$. Normalize the linear terminal norm to $4(D+1)$.
+For sufficiently small half-width $\sigma$ we have by \eqref{trajlower}
+\begin{equation}\label{initial}
+ \|U_0\|_{0,2}\le C S^{-5/28}e^{-WB_P(T)+o(W)},\qquad
+ \|U_0\|_{2,2}\le C S^{19/28}e^{-WB_P(T)+o(W)} .
+\end{equation}
+At fixed $S,T$ the linear evolution preserves the bands and $a_2$ stays
+bounded as $\sigma\downarrow0$ by \eqref{smoothing} and continuity of
+the terminal gain. Hence $a_1\le 2\sqrt{\sigma}\,a_2$ can be made
+arbitrarily small. Equation~\eqref{packeterr} makes the terminal error
+less than one. This proves the escape assertion of Theorem~\ref{nonlin}.
+
+The final norm can even be measured in $|r|\le C\delta$ with unrestricted
+$y$. Indeed after division by $\alpha(T)$ the longitudinal magnetic
+component converges in half-line $L^2$ to $-G'$ by \eqref{negative}
+and \eqref{cone}. The other components vanish in that limit since
+$\kappa\|a_*\|\lesssim\kappa+\sqrt d$ and $\nv{g_*}\lesssim\sqrt d$.
+These statements are uniform in the narrow band after removing the
+frequency window factor. A fixed $C$ captures at least half the linear
+terminal norm by Plancherel, leaving more than $D$ after the error.
+
+\subsection{Polynomial bandwidth up to one Alfv\'en time}\label{sec:slope}
+
+Allow $0<T\le1$ to vary with $WT\to\infty$. The terminal part of an
+optimal trajectory satisfies
+\begin{equation}\label{slope}
+ \int_u^T f_P(q_*e^{-v})\dd v\ge\gamma(T-u),\qquad
+ \gamma=e^{-2/3}m_P>m_P/2 .
+\end{equation}
+Indeed $e^{2v/3}f_P(qe^{-v})$ is nondecreasing by the monotonicity of
+$\lambda_P$. Starting at a maximizer of $f_P$ gives
+$B_P(T)\ge m_P\int_0^T e^{-2v/3}\dd v$.
+For the optimal path, the average of the nondecreasing function with
+weight $e^{-2v/3}$ on a terminal segment is at least its average on
+the whole interval. This proves \eqref{slope}.
+
+Fix $m_P/2<b_1<\gamma$. On the interval $|l-l_*|\le S^{-N}$ for
+any $N\ge1$, uniform continuity on compact $q$ ranges and \eqref{root}
+give $\int_u^T s\ge b_1W(T-u)$ for large $S$. The terminal lower
+estimate \eqref{trajlower} applies since $WT\to\infty$. Divide the
+upper estimate \eqref{trajectory} at $t$ by that lower estimate at $T$.
+The common prefactor cancels. Thus each linear order-zero norm at $t$
+is bounded by $C e^{-b_1W(T-t)}$ times its terminal value. Use local
+smoothing on the final $h$ of $[0,t]$ if $t\ge h$, and the initial
+order-two ratio and local bound otherwise. With the same terminal
+normalization this gives
+\[
+ a_p^b=\sup_t e^{b_1 W(T-t)}\|V_1(t)\|_{2,p},\qquad
+ a_2^b\le C S^{C_1},\qquad a_1^b\le 2 S^{-N/2}a_2^b .
+\]
+The weighted bilinear estimate has extra exponential factor
+\[
+ e^{-b_1W(T-t)}e^{-(2b_1-m_P-e_S)W(t-u)}\le1 .
+\]
+Hence the constant in \eqref{packeterr} in weighted norms is at most
+$CS^{C_2}$, with $C_1,C_2$ independent of $N$. Choosing
+$N/2>2C_1+C_2+1$ gives contraction and terminal error $o(1)$.
+
+In \eqref{initial} the errors now read $o(WT)$ since the trajectory
+integrals are $WB_P(T)+o(WT)$ throughout these bands. In particular
+data of $H^2$ norm at most $S^{-n}$, $n>0$, can reach the threshold
+by $C\log S/W$ for any $C>(n+19/28)/m_P$. For radius
+$\exp(-aS^\alpha)$ with $a>0$, $0<\alpha<2/7$, time $C S^\alpha/W$
+suffices for any $C>a/m_P$.
+
+\subsection{Safety for regular data}
+
+At every differentiability point of $B_P$ in $(0,1)$ hold an optimizer
+$q_*$ fixed there. Since $B_P-I_P(q_*,\cdot)$ has a minimum zero,
+$B_P'(t)=f_P(q_*e^{-t})\ge\gamma$ by \eqref{slope} on shrinking terminal
+segments. Lipschitz continuity gives
+\begin{equation}\label{increase}
+ B_P(t)-B_P(u)\ge\gamma(t-u),\qquad 0\le u\le t\le1 .
+\end{equation}
+
+Starting at $u_0\ge0$ put $b_2(t)=B_P(t-u_0)+e_S(t-u_0)$, increasing
+$e_S$ if necessary to make it nonnegative. In the norm
+$Z=\sup_{u_0\le t\le T}e^{-Wb_2(t)}\|U(t)\|_{2,2}$, \eqref{smoothing}
+and the ordinary $H^2$ product estimate give
+\begin{equation}\label{safeH}
+ Z\le CS^C\|U(u_0)\|_{2,2}+CS^C e^{W b_2(T)}Z^2 .
+\end{equation}
+Indeed the exponent in the weighted integrand divided by $W$ is
+\[
+ (m_P+e_S)(t-u)+2b_2(u)-b_2(t)\le b_2(t)\le b_2(T)
+\]
+by \eqref{increase} and $2\gamma>m_P$. The remaining singularity
+$(t-u)^{-1/2}$ is integrable. The same estimate for two different
+factors bounds differences by bilinearity. Thus if
+$CS^C e^{W b_2(T)}\|U(u_0)\|_{2,2}$ is sufficiently small, with a
+possibly larger polynomial, contraction gives a solution with $Z$
+bounded by twice the linear term in \eqref{safeH}.
+
+\subsection{Safety from energy data}
+
+Write $E_j=\|U\|_{j,2}^2$. On $0\le t\le1$ we have the estimates
+\begin{equation}\label{rough}
+\begin{aligned}
+ E_0'+c S^{-1}E_1&\le C(1+\sqrt S)E_0,\\
+ E_1'+c S^{-1}E_2&\le CS^C(1+E_0 E_1)E_1 .
+\end{aligned}
+\end{equation}
+In the first line the projections drop out against the solution,
+the transports cancel by incompressibility, and the background gradient
+is $O(\sqrt S)$. For the second line test against
+$(1-\Delta_{X,Y})U$. The linear lower order terms cost
+$CS^C E_1^{1/2}E_2^{1/2}$. Two-dimensional $L^4$ interpolation gives
+\[
+ \|U\cdot\nabla_t U\|_2\le C E_0^{1/4}E_1^{1/2}E_2^{1/4}
+\]
+for each product of components. Multiply by $E_2^{1/2}$ and use
+Young's inequality to obtain the second line.
+
+We detail the solution class for the all-data assertion. Apply the
+orthogonal Fourier cutoff $|(\xi,l)|\le n$ to the data and the entire
+right side of \eqref{nl}. It commutes with $\Pi_t,\nabla_t$ and
+constant-coefficient derivatives. In its range the equation is a locally
+Lipschitz ordinary differential equation in $L^2$ by Bernstein's
+inequality. The divergence condition is preserved, and \eqref{rough}
+holds unchanged. The first line continues each solution and bounds it in
+$L^\infty_t L^2\cap L^2_t H^1$ for fixed $S$. The resulting
+$L^4_{t,X,Y}$ bound and the divergence form of the products give a
+uniform $L^2_t H^{-1}$ bound on the time derivative.
+On each bounded spatial ball compactness of $H^1$ in $L^2$ and the
+time derivative bound give strong subsequential $L^2$ convergence in
+space and time. Equivalently, localize by a cutoff, use the derivative
+bound for time translates in $H^{-1}$ and interpolate with the $L^2_tH^1$
+bound. The products converge locally in $L^1$, hence weakly in global
+space-time $L^2$ by their uniform bound. This also handles tests with
+noncompact tails after projection. Move the frequency cutoff onto the
+tests and pass to the weak equation, retaining the initial data.
+The $L^2_tH^1$ and $L^2_tH^{-1}$ derivative bounds give a strongly
+continuous $L^2$ representative and the energy chain rule by time
+regularization.
+
+Test the difference $Z_0$ of two energy solutions against itself.
+Transports by one solution cancel, leaving terms bounded by
+\[
+ C\|\nabla_t U\|_2\|Z_0\|_4^2
+ \le \tfrac{c}{2S}\|\nabla Z_0\|_2^2+
+       CS\|\nabla_t U\|_2^2\|Z_0\|_2^2
+\]
+with $U$ the other solution. The coefficient is integrable, so Gronwall
+gives uniqueness. This construction works on every fixed finite interval
+with constants depending on its length.
+
+To reach $H^2$ with polynomial loss choose $h=S^{-N_1}$, where $N_1$
+exceeds the fixed powers on the right of \eqref{rough} by at least two.
+Suppose $\eps=\|U(0)\|_{0,2}\le S^{-N_2}$ for sufficiently large $N_2$.
+For each truncated solution the first inequality gives
+$\sup_{[0,h]} E_0\le C\eps^2$ and $\int_0^h E_1\dd t\le CS\eps^2$.
+Pick a point in $[0,h/2]$ with $E_1\le CS\eps^2/h$. From that point
+the integrated coefficient in the second inequality is at most
+$CS^C(h+S\eps^4)\le C$. Gronwall and integration yield
+$\int_{h/2}^h E_2\dd t\le CS^C\eps^2$.
+This last estimate passes by weak lower semicontinuity without a common
+choice of intermediate point. The energy solution thus has some
+$u_0\in[h/2,h]$ with $\|U(u_0)\|_{2,2}\le CS^C\eps$.
+Apply \eqref{safeH} there and use uniqueness.
+
+It follows that, for $T\le1$, safety holds whenever
+\begin{equation}\label{sufficient}
+ CS^C e^{W[B_P(T)+e_S T]}\eps\le c_D
+\end{equation}
+with $c_D>0$ sufficiently small, increasing the polynomial to enforce
+the preceding smallness conditions. If $T<h$ the first energy estimate
+suffices. For fixed $T$, \eqref{sufficient} gives the lower bound in
+\eqref{radius}. The packets in \eqref{initial} give the other bound
+for both choices of initial norm. This proves Theorem~\ref{nonlin}.
+
+\subsection{Nonlinear threshold times}
+
+Let $\TT^{\rm nl}$ denote the earliest threshold time with initial
+$L^2$ radius $\eps$. When $\log S\ll\log R\ll W$, where $\ll$ here
+means a ratio tending to zero, we have
+\[
+ \TT^{\rm nl}\sim\frac{\log R}{m_P W}.
+\]
+Use $(1\pm\epsilon_0)\log R/(m_P W)$ in \eqref{sufficient} and the
+variable-time packet bound after \eqref{slope}. The polynomial losses
+are negligible in this range.
+
+For $R=S^n$, $n>0$, the first line of \eqref{rough} gives
+$\TT^{\rm nl}\ge c S^{-1/2}\log R$. Conversely, if the linear gain at one frequency exceeds $R$ at a given
+time, there are nonlinear solutions that cross by that time. Use smooth data by density, keep the strict margin
+on a small band by continuity and normalize the initial norm to $\eps$.
+At fixed $S$ further narrowing leaves the linear order-two norm bounded
+and makes the error in \eqref{packeterr} smaller than that margin.
+Include the coordinate factor in the gain. Thus Section~\ref{sec:short}
+and \eqref{terminal} give
+\[
+ \TT^{\rm nl}\le C S^{-1/2+6n/5}\quad(0<n\le5/28),\qquad
+ \limsup_{S\to\infty}\frac{W\TT^{\rm nl}}{\log S}
+ \le \frac{n-5/28}{m_P}\quad(n>5/28).
+\]
+At equality $n=5/28$ use a large fixed multiple of $W^{-1}$ in
+\eqref{terminal}.
+
+\subsection{Stretching at fixed parameters}
+
+There is a separate long-time effect even at fixed $S,P>0$.
+At $l=0$ choose zero velocity and a purely longitudinal magnetic field
+$w_0(X)$ whose smooth Fourier transform is supported in
+$a\le|\xi|\le2a$, $0<a\le1$. The linear solution of \eqref{nl} is
+\[
+ \widehat w(T,\xi)=e^T\exp\{-\eta(e^{2T}-1)\xi^2/2\}\widehat w_0(\xi).
+\]
+For each $T$ take $a$ small enough that the gain is at least $e^T/2$.
+The initial $H^2/L^2$ ratio is bounded absolutely. At nearby frequencies
+add the initial normal component $-l\widehat w_0/\xi$ to enforce zero
+divergence. The linear solution is continuous in $l$ at zero in transverse
+$L^2$. Indeed the symbols of $\Pi_t$ are bounded and converge for
+almost every $\xi$. Dominated convergence applies to each heat iterate,
+with a uniformly summable tail on the short intervals used in
+\eqref{smoothing}. A sufficiently narrow band realizes a gain at least
+$e^T/3$. Normalize and narrow further as in Section~\ref{sec:packet}.
+For arbitrarily small initial $H^2$ radius $\eps$ this gives escape by
+$T=\log(C_D/\eps)$ with sufficiently large $C_D$. This mechanism uses
+very long transverse scales and is independent of the tearing asymptotic.
+
+\section{Numerical checks and open questions}
+
+\subsection{Numerical checks}
+
+Solving \eqref{gamma} by bracketing, integrating in time and maximizing
+in one variable gives $\beta\simeq1.306930$, $J\simeq1.392082$ and
+the two points in Figure~\ref{fig}. An independent check minimizes the
+quadratic functional in $\Phi-X$ and $v-1$ by finite differences.
+We eliminate $v(0)$, leave the right endpoint free, use trapezoidal
+weights for the mismatch, interval differences for first derivatives and
+centered differences for second derivatives. At $q=0.67525154$, with
+$(X_{\max},n)=(24,600),(48,2400),(96,9600)$, the three estimates of
+$f_0$ are $0.666365,0.666328,0.666319$. The analytic formula gives
+$0.666316$. At the same $q$ the three estimates of $f_1$ are
+$0.562426,0.562390,0.562381$.
+
+For a check on \eqref{wave} we use $x=0.6d_0\sinh z$ with uniform
+$z$, three-point differences, reflection at zero and zero values at
+the outer boundary. We advance $(a,Lg)$ by the $[2/2]$ Pad\'e
+approximation with coefficients frozen at each midpoint.
+Table~\ref{tab} uses \eqref{plateau} at $k=\rho$ and reports the
+largest sampled physical wave gain relative to $S^{5/28}$. We sample at
+$u=j/(20W)$, $0\le j\le20$, on $[0,16/k]$. This tests a single
+initial condition. The two grids still differ visibly at the largest
+$S$. Theorem~\ref{peak} gives the order of the maximum independently
+of these computations.
+
+\begin{table}[ht]
+\centering
+\caption{Sampled short-time gain divided by $S^{5/28}$, $P=0$.
+The grid pairs give spatial intervals and time steps.}\label{tab}
+\begin{tabular}{lrrrr}
+\toprule
+Grid & $S=10^6$ & $10^{10}$ & $10^{14}$ & $10^{18}$\\
+\midrule
+$(400,100)$ & 0.42836 & 0.40056 & 0.38203 & 0.38753\\
+$(800,200)$ & 0.42816 & 0.39986 & 0.37893 & 0.37229\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open questions}
+
+Does the nonlinear first threshold time for $R=S^n$, $n>5/28$, have
+the same leading constant as in Proposition~\ref{times}? The polynomial
+loss in \eqref{sufficient} matters on this time scale. A second question
+is whether one can obtain escape in a fixed longitudinal window, for
+example $|y|\le1$, from the same exponentially small initial radius.
+This would require control of interactions in packets that concentrate
+along the sheet. A third problem is to prove a finite-time norm law for a
+sheet matched to constant upstream fields. One must specify the exterior
+flow and matching conditions, since \eqref{base} fixes the odd steady
+profile through $G'+xG=1$.
+
+\clearpage
+\appendix
+\section{Notation}
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$S,P$ & Lundquist number and magnetic Prandtl number\\
+$r,y,x,\delta$ & Normal and longitudinal coordinates, $x=r/\delta$,
+$\delta=S^{-1/2}$\\
+$G,F,\beta,J$ & Unit-slope profile, peak-normalized field $F=\beta G$,
+normalization and $\intp G^2$\\
+$K_0,K,k,\kappa$ & Initial and current physical wavenumbers,
+$k=\delta K_0$, $\kappa=\delta K=ke^{-t}$ in the proofs\\
+$W,\rho,q$ & $S^{2/7}$, $S^{-1/14}$ and $k/\rho$\\
+$a,g,U$ & Flux and velocity potentials and their pair in the wave problem\\
+$L,M,V$ & $-\partial_x^2+\kappa^2$, $L-V$, $-F''/F$\\
+$Q,E,\np{\cdot}$ & Magnetic form, signed energy and physical wave norm
+in \eqref{forms}\\
+$p,A,\chi,N_b$ & Trace, outer amplitude, remainder in \eqref{dec}
+and weighted norm at length $b$\\
+$\G,U_*,\ell$ & Auxiliary operator, normalized growing vector, left
+eigenfunctional\\
+$d,\mu,s$ & $(\beta K)^{-1/3}$, $J\kappa^2/d$, auxiliary growth rate\\
+$X,\Phi,v$ & Layer coordinate $x/d$, scaled flux and displacement\\
+$H_P,\lambda_P$ & Negative minimum in \eqref{inner} and its inverse on nonnegative values\\
+$f_P,I_P,m_P,B_P$ & Rate and integrated rate, followed by their respective maxima\\
+$M_S,\Peak$ & Terminal and peak linear gains\\
+$\tau,H_t$ & $\sqrt S\,t$ and $Wt$\\
+$D,\eps,R$ & Threshold, initial radius and ratio $D/\eps$\\
+$X,Y,U=(v,b)$ & In Section~\ref{sec:nl}, strain coordinates and the
+physical perturbation fields\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Bar69} E.~M. Barston,
+\doi{10.1063/1.1692326}{Stability of the resistive sheet pinch}.
+\emph{Phys. Fluids} 12 (1969), 2162--2174.
+\bibitem{Bar72} E.~M. Barston,
+\doi{10.1002/cpa.3160250106}{Stability of non-equilibria of the resistive
+sheet pinch}. \emph{Comm. Pure Appl. Math.} 25 (1972), 63--76.
+\bibitem{BL} S. Boldyrev and N.~F. Loureiro,
+Calculations in the theory of tearing instability. \arx{1809.00453v1} (2018).
+\bibitem{Hirose} S. Hirose et al.,
+Numerical examination of the stability of an exact two-dimensional solution
+for flux pile-up magnetic reconnection. \arx{astro-ph/0309033v2} (2004).
+\bibitem{HCB} Y.-M. Huang, L. Comisso and A. Bhattacharjee,
+Plasmoid instability in evolving current sheets and onset of fast
+reconnection. \arx{1707.01863v2} (2017).
+\bibitem{LSC} N.~F. Loureiro, A.~A. Schekochihin and S.~C. Cowley,
+Instability of current sheets and formation of plasmoid chains.
+\arx{astro-ph/0703631v2} (2007).
+\bibitem{MT} D. MacTaggart,
+The non-modal onset of the tearing instability. \arx{1808.10208v1} (2018).
+\bibitem{MS} D. MacTaggart and P. Stewart,
+Optimal energy growth in current sheets. \arx{1709.05858v1} (2017).
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/13.2}{\S13.2} and
+\href{https://dlmf.nist.gov/13.3}{\S13.3}, Confluent hypergeometric functions.
+\bibitem{PS} T.~D. Phan and B.~U.~\"O. Sonnerup,
+\doi{10.1017/S0022377800016214}{Resistive tearing-mode instability in a
+current sheet with equilibrium viscous stagnation-point flow}.
+\emph{J. Plasma Phys.} 46 (1991), 407--421.
+\bibitem{PV} F. Pucci and M. Velli,
+\doi{10.1088/2041-8205/780/2/L19}{Reconnection of quasi-singular current
+sheets: the \textquotedblleft ideal\textquotedblright{} tearing mode}.
+\emph{Astrophys. J. Lett.} 780 (2014), L19.
+\bibitem{PVTD} F. Pucci, M. Velli, A. Tenerani and D. Del Sarto,
+Onset of fast \textquotedblleft ideal\textquotedblright{} tearing in thin
+current sheets: dependence on the equilibrium current profile.
+\arx{1801.08412v1} (2018).
+\bibitem{SVT} C. Shi, M. Velli and A. Tenerani,
+Marginal stability of Sweet--Parker type current sheets at low Lundquist
+numbers. \arx{1802.07162v2} (2018).
+\bibitem{SP} B.~U.~\"O. Sonnerup and E.~R. Priest,
+\doi{10.1017/S0022377800009570}{Resistive MHD stagnation-point flows at
+a current sheet}. \emph{J. Plasma Phys.} 14 (1975), 283--294.
+\bibitem{SH} X. Sun and R. Hu,
+The fastest tearing mode of a resistive current sheet: growth rate
+$c\,\eta^{1/2}$ at wavenumber $\kappa\,\eta^{1/4}$.
+\doi{10.5281/zenodo.25663108}{Zenodo 25663108} (2026).
+\bibitem{TLU} E.~A. Tolman, N.~F. Loureiro and D.~A. Uzdensky,
+Development of tearing instability in a current sheet forming by sheared
+incompressible flow. \arx{1711.09042v2} (2018).
+\bibitem{UL} D.~A. Uzdensky and N.~F. Loureiro,
+Magnetic reconnection onset via disruption of a forming current sheet
+by the tearing instability. \arx{1411.4295v2} (2016).
+\end{thebibliography}
+\end{document}
