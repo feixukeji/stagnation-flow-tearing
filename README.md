@@ -1,12 +1,46 @@
 # Tearing (plasmoid) instability of a stagnation-point current sheet
 
-Xulei Sun, Yale University
+Xulei Sun, Yale University · [xulei.sun@yale.edu](mailto:xulei.sun@yale.edu)  
+Ruiyang Hu, Shanghai Jiao Tong University · [huruiyang@sjtu.edu.cn](mailto:huruiyang@sjtu.edu.cn)  
+Kehan Wang, University of Science and Technology of China  
+Yiyang Lu, The Chinese University of Hong Kong
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Growth curves](growth.pdf)
+[Paper, version 2](main.pdf) · [LaTeX source](main.tex) · [Lean proofs](lean/) · [Growth curves](growth.pdf)
 
 The Sonnerup–Priest sheet is an exact steady solution of incompressible resistive MHD. For its continuation to the plane, the logarithm of the largest linear gain at fixed time T is asymptotic to B_P(T) S^(2/7) in the combined velocity and magnetic L² norm. The coefficient maximizes the rate integrated along one stretching wave. At zero viscosity and T = 1 it is about 0.6365, at initial wavenumber about 1.0713 S^(3/7).
 
-Theorem A gives the fixed-time law and the band with S^(1/4) growth. Theorem B gives the short-time peak gain and Section 9 derives threshold times. Theorem C concerns nonlinear escape and the safe initial radius for positive fixed magnetic Prandtl number. Its packets can be wide along the sheet.
+Theorem A gives the fixed-time law and the band with S^(1/4) growth. Theorem B gives the short-time peak gain and Proposition 9.1 gives threshold times. Theorem C concerns nonlinear escape and the safe initial radius for positive fixed magnetic Prandtl number. Its packets can be wide along the sheet.
+
+## Version 2
+
+Version 1 contains the analytic proofs and numerical checks. Version 2 adds the Lean project and the correspondence in Section 12, Table 2. Section 3 proves uniqueness for plane weak solutions by convolution in coordinates moving with the flow. Sections 4–9 incorporate shorter estimates from the formalization. The statements of the theorems, lemmas and propositions are unchanged.
+
+## Lean formalization
+
+The [Lean project](lean/) uses Lean 4.37.1 and Mathlib v4.37.1. The [statement file](lean/Stagnation/Statement.lean) defines the three propositions below. The theorem [`_root_.linear`](lean/Stagnation/All/Linear.lean) proves their conjunction without additional hypotheses. The formalization covers the linear results. Section 10 gives the analytic proof of the nonlinear Theorem C. The numerical examples are separate from the formal proof.
+
+| Paper | Lean statement | Proof |
+| --- | --- | --- |
+| Theorem A, fixed-time growth, optimal waves and (1.8) | `Stagnation.TheoremA` | `_root_.linear.1` |
+| Theorem B, both ranges of peak gain in (1.9) | `Stagnation.TheoremB` | `_root_.linear.2.1` |
+| Proposition 9.1, threshold times and the linear safety radius | `Stagnation.PropositionTimes` | `_root_.linear.2.2` |
+
+The operator `Stagnation.linear` evolves real divergence-free velocity and magnetic fields on the plane. [`Stagnation.solves_iff_fourier` and `Stagnation.linear_evolves`](lean/Stagnation/Plane/Equivalence.lean) identify the Fourier construction with the unique solution of the [weak equations](lean/Stagnation/Equations.lean) for every P ≥ 0 and S > 0. [`Stagnation.M_exact`](lean/Stagnation/Cauchy.lean) gives the exact norm in (3.6).
+
+The 103 modules in [`lean/Tearing/`](lean/Tearing/) are the transitive dependencies used from the [Lean formalization](https://github.com/feixukeji/tearing-mode-growth-rates/tree/20261226/lean) by Xulei Sun and Ruiyang Hu of [*The fastest tearing mode of a resistive current sheet*](https://doi.org/10.5281/zenodo.25643395). The [archived code](https://doi.org/10.5281/zenodo.25663060) includes the half-line Sobolev spaces and the inviscid layer calculation used here. The project collects the Mathlib imports in [one module](lean/MathlibImports.lean). All local source files are included.
+
+### Build and audit
+
+Install [elan](https://github.com/leanprover/elan) and run the following commands from the repository root. The first build needs network access for the pinned toolchain, dependencies and Mathlib cache.
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+```
+
+[`Axioms.lean`](lean/Axioms.lean) prints the axiom dependencies of 109 selected declarations. It also checks every declaration in the local modules, including auxiliary and private declarations. The [audit](lean/axioms.txt) covered 8,863 declarations across 325 modules and found only `propext`, `Classical.choice` and `Quot.sound`. The check fails if it finds any other axiom.
 
 ## Reproduce the calculations
 
@@ -37,4 +71,4 @@ With a current TeX Live installation, keep `growth.pdf` beside `main.tex` and ru
 
 ## Licenses
 
-The paper, its source and the figure are licensed under [CC BY 4.0](LICENSE-paper.md). The code, reference outputs and README use the [Apache License 2.0](LICENSE).
+The paper, its source and the figure are licensed under [CC BY 4.0](LICENSE-paper.md). The Lean and Python code, reference outputs and README use the [Apache License 2.0](LICENSE).

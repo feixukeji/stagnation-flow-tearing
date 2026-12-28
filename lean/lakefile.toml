@@ -1,0 +1,25 @@
+name = "stagnation"
+version = "2.0.0"
+defaultTargets = ["Stagnation"]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.all = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Tearing"
+globs = ["Tearing.+"]
+
+[[lean_lib]]
+name = "MathlibImports"
+
+[[lean_lib]]
+name = "Stagnation"
+globs = ["Stagnation", "Stagnation.All.Check", "Stagnation.Grow.Check"]
